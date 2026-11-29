@@ -8,7 +8,7 @@
 <meta name="description" content="포켓몬 태그스타 스타더스트 1탄·2탄 ★6·★5 보스 공략. 보유 태그로 3턴 로테이션과 서포트 티켓을 추천합니다.">
 <meta name="theme-color" content="#120B2E">
 <meta name="color-scheme" content="dark">
-<meta name="version" content="3.124.14">
+<meta name="version" content="3.124.15">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 
@@ -3155,7 +3155,7 @@ font-family:var(--mono);font-size:11.5px;color:var(--ink-dim)}
       <b id="hsNeedTitle">보스 추천 ×2</b>
       <button type="button" class="qrx" id="hsNeedClose" aria-label="닫기">✕</button>
     </div>
-    <p class="tab-note">아래 조합은 한 플레이어가 같은 실물 태그를 2장 이상 사용해요. 1P와 2P 사이에는 태그를 옮겨 쓸 수 있어요. S45 가방과는 별개예요.</p>
+    <p class="tab-note">아래 조합은 한 플레이어가 같은 실물 태그를 2장 이상 사용해요. 1P와 2P 사이에는 태그를 옮겨 쓸 수 있어요. 추천 S24는 6성 없는 S24 가방과 연동되며, 기존 A/B는 별도 조합이에요.</p>
     <ul class="hs-need-list" id="hsNeedList"></ul>
   </div>
 </div>
@@ -3849,8 +3849,8 @@ const TAGSET=new Set(TAGART);
 
 const tagArt=b=>TAGSET.has(b.s+'-'+b.r+'-'+b.n)?b.s+'-'+b.r+'-'+b.n:null;
 
-const VERSION='3.124.14';
-const BUILT='2026-11-28';
+const VERSION='3.124.15';
+const BUILT='2026-11-29';
 
 
 
@@ -3861,7 +3861,7 @@ const BUILT='2026-11-28';
 
 
 
-const WHATSNEW='보스 추천에서 같은 태그가 필요한 장수와 플레이어를 보여 줘요.';
+const WHATSNEW='6성 태그 없이 2·3탄 보스에 도전할 수 있는 S24 추천 가방을 추가했어요.';
 
 
 
@@ -3921,24 +3921,15 @@ const artCls=c=>AK[c.s+'-'+c.r+'-'+c.n]||'';
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
 const BEST_TYPE_FLOOR=0.99;
-const BESTA25=new Bag([['1-5-거대코뿌리',1],['1-5-플라이곤',1],['1-5-피죤투',1],['1-6-마기라스',1],['1-6-메타그로스',1],['1-6-이상해꽃',1],['1-6-자시안',1],['2-5-알로라 나인테일',1],['2-5-엠페르트',1],['2-5-초염몽',1],['2-5-토대부기',1],['2-6-가이오가',1],['2-6-그란돈',1],['2-6-제크로무',1],['2-6-큐레무',1],['3-5-나무킹',1],['3-5-샹델라',1],['3-5-오롱털',1],['3-5-위대한엄니',1],['3-6-개굴닌자',1],['3-6-루나아라',1],['3-6-오롱털',1],['3-6-제라오라',1],['3-6-케르디오',1],['공통-S-따라큐',1]]);
+const BESTA25=new Bag([['1-5-가로막구리',1],['1-5-거대코뿌리',1],['1-6-마기라스',1],['1-6-메타그로스',1],['1-6-이상해꽃',1],['1-6-자시안',1],['2-5-알로라 나인테일',1],['2-5-엠페르트',1],['2-5-초염몽',1],['2-5-토대부기',1],['2-6-가이오가',1],['2-6-그란돈',1],['2-6-제크로무',1],['2-6-큐레무',1],['3-5-나무킹',1],['3-5-니드퀸',1],['3-5-샹델라',1],['3-5-오롱털',1],['3-5-위대한엄니',1],['3-6-개굴닌자',1],['3-6-루나아라',1],['3-6-오롱털',1],['3-6-제라오라',1],['3-6-케르디오',1],['공통-S-따라큐',1]]);
 
 
-const BESTS45=new Bag([['1-2-골비람',1],['1-3-골루그',1],['1-3-채키몽',1],['1-4-고릴타',1],['1-4-님피아',1],['1-4-만마드',1],['1-4-쥬피썬더',1],['1-5-가로막구리',1],['1-5-거대코뿌리',1],['1-5-글레이시아',1],['1-5-블래키',1],['1-5-샤미드',1],['1-5-에이스번',1],['1-5-인텔리레온',1],['1-5-팬텀',1],['1-5-플라이곤',1],['1-5-피카츄',1],['1-6-이상해꽃',1],['2-2-모부기',1],['2-2-톱치',2],['2-3-동탁군',1],['2-3-비브라바',1],['2-3-킬리아',2],['2-3-토게데마루',1],['2-3-파이숭이',1],['2-3-흔들풍손',1],['2-4-부스터',1],['2-5-갈가부기',1],['2-5-마휘핑',1],['2-5-알로라 나인테일',1],['2-5-에브이',1],['2-5-엠페르트',1],['2-5-초염몽',1],['2-5-토대부기',1],['2-6-제크로무',1],['3-5-샹델라',1],['3-5-오롱털',1],['3-5-위대한엄니',1],['3-5-후딘',1],['공통-R-루카리오',1],['공통-S-따라큐',1],['공통-S-세레비',1],['공통-S-피카츄 (현장이벤트)',1]]);
+
+
+const BESTS24=new Bag([["1-2-야돈",1],["1-3-채키몽",1],["1-3-포푸니",1],["1-5-거대코뿌리",1],["2-2-동미러",1],["2-2-모부기",1],["2-2-톱치",2],["2-3-동탁군",1],["2-3-비브라바",1],["2-3-킬리아",2],["2-3-파이숭이",1],["2-3-패리퍼",1],["2-5-갈가부기",1],["2-5-리피아",1],["2-5-알로라 나인테일",1],["2-5-초염몽",1],["3-3-액슨도",1],["3-5-니드퀸",1],["3-5-샹델라",1],["3-5-오롱털",1],["공통-R-루카리오",1],["공통-S-피카츄 (현장이벤트)",1]]);
+const S24_BOSS_PRESETS=(()=>{const a='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_',p='ApB4B7AQCCDCDChgAiAzB7COgQCBeCOCgAQiA2CDChgCiBNB7ChAiQArBNBSgQCAlA2B9ASAArBNCIgQCARCDCDQQCCDCDChAAiB8CPCPQQQApAzB4gSCB9CDCDQQQB7CDCOAQAARB7COQCQARB8B9QgCARB8DKQgCARCPCPQCQARCPCiQCiAzB4B7QCgApAzB4gCSAxBSCgQiAAxBeB9QAgAxA2BegASB7B9CggQiAzB9CggCiAxA2BSgQAA2BSB4gCQApBSB4gQCARCPCPQQCARCOCiQCiA2B9ChQCiA2B7COQgCARB7ChQiCArB8DKQgCArB8ChQCi',unpack=k=>{let s=p.slice(a.indexOf(k)*9,a.indexOf(k)*9+9),v=[...s].map(x=>a.indexOf(x)),ids=[v[0]*64+v[1],v[2]*64+v[3],v[4]*64+v[5]];return [ids,v.slice(6).map(n=>[ids[n>>4],(n&15)>>1,n&1])]},raw={"dmax":{"2-6-잠만보":"A","2-6-짜랑고우거":"B","2-5-마기라스":"C","2-5-메타그로스":"D","3-6-케르디오":"E","3-6-오롱털":"F","3-5-오롱털":"F","3-5-니드퀸":"G"},"special":{"2-6-가이오가":"HH","2-6-그란돈":"II","2-6-코라이돈":"JK","2-6-피카츄":"LL","2-6-잠만보":"MM","2-6-짜랑고우거":"NK","2-6-가디안":"OP","2-6-레시라무":"QR","2-6-제크로무":"ST","2-6-큐레무":"UV","3-6-루기아":"WW","3-6-칠색조":"XY","3-6-솔가레오":"Za","3-6-루나아라":"bW","3-6-개굴닌자":"cd","3-6-제라오라":"Se","3-6-무한다이노":"ff","3-6-케르디오":"gg","3-6-오롱털":"hi","3-6-지가르데":"jk"}};return Object.fromEntries(Object.entries(raw).map(([k,b])=>[k,Object.fromEntries(Object.entries(b).map(([id,s])=>[id,[...[...s].map(unpack),3]]))]));})();
+
 
 const BESTB45=new Bag(["1-2-가라르 지그재구리","1-2-데덴네","1-2-울머기","1-3-가라르 직구리","1-3-골루그","1-3-누겔레온","1-3-포푸니","1-3-피카츄","1-4-두트리오","1-4-모스노우","1-4-쥬피썬더","1-4-포푸니라","1-5-에이스번","1-5-윈디","1-5-플라이곤","1-5-피카츄","2-2-갈모매","2-2-구구","2-2-랄토스","2-2-불꽃숭이","2-2-빠모","2-2-캐이시","2-3-루주라","2-3-윤겔라","2-3-파이숭이","2-5-갈가부기","2-5-알로라 나인테일","2-5-쥬피썬더","2-5-초염몽","2-5-토대부기","3-2-꼬링크","3-2-모래뱀","3-3-마그마","3-3-메탕구","3-5-나무킹","3-5-니드퀸","3-5-샹델라","3-5-액스라이즈","3-5-피죤투","3-5-피카츄","3-5-후딘","공통-R-루카리오","공통-S-따라큐","공통-S-루카리오","공통-S-피카츄 (현장이벤트)"]);
 
@@ -5247,7 +5238,7 @@ const chip=(c,o={})=>{
       (dexBest&&dexBest.has(c.id)?'<span class="b23 rec">추천</span>':'')
       +(tagClass==='A'&&bestSet().has(c.id)?`<span class="b23">A${bestSet().size}</span>`:'')
       +(tagClass==='B'&&BESTB45.has(c.id)?'<span class="b23">B45</span>':'')
-      +(tagClass==='B'&&BESTS45.has(c.id)?`<span class="b23">S45${BESTS45.cnt(c.id)>1?' ×2':''}</span>`:'')
+      +(tagClass==='B'&&BESTS24.has(c.id)?`<span class="b23">S24${BESTS24.cnt(c.id)>1?' ×2':''}</span>`:'')
       +(o.need2?'<span class="b23 need2" title="눌러서 2장이 필요한 보스의 A/B 추천 확인">보스 추천 ×2</span>':'')}</span>
     <span class="cn">${c.n}</span>
     <span class="cm"><span class="cr">★${c.r}</span>${c.t.map(x=>
@@ -5752,8 +5743,8 @@ const meEmpty=(mid,k)=>`<div class="fl-cell empty${mid?' mid':''}"${meAttr(k)}>$
 
 
 
-let hsRec={지역:0,다맥:0,스페셜:0};
-const hsTabs=()=>`<div class="setsw" role="group" aria-label="하이스코어 추천 선택">${['A','B'].map((v,i)=>`<button data-hs="${i}" aria-pressed="${hsRec[mode]===i}">추천 ${v}</button>`).join('')}</div>`;
+let hsRec={지역:0,다맥:2,스페셜:2};
+const hsTabs=(s24=false,selected=hsRec[mode]===2&&!s24?0:hsRec[mode])=>`<div class="setsw" role="group" aria-label="하이스코어 추천 선택">${(s24?['A','B','S24']:['A','B']).map((v,i)=>`<button data-hs="${i}" aria-pressed="${selected===i}">추천 ${v}</button>`).join('')}</div>`;
 const bindHsTabs=host=>host.querySelectorAll('[data-hs]').forEach(b=>b.addEventListener('click',()=>{hsRec[mode]=+b.dataset.hs;renderAll()}));
 let trnDeck=0;   
 
@@ -6523,14 +6514,16 @@ function slotHTML(r,i,reuse,boss,spare,showTagNo=false){
 
 const hsPresetRow=(x,boss)=>{const c=x&&MYPOOL[x[0]],m=c&&c.mv[x[1]];if(!c||!m)return null;const pc=chance,pd=dmaxLv;chance={...CHANCE_DEFAULTS,pos:2,sup:mode==='다맥'?1:0,'Z기술':70};dmaxLv=5;try{return evalMove(c,boss,m,!!x[2])}finally{chance=pc;dmaxLv=pd}};
 function renderHsBossPreset(boss,rot,note){
-  const sets=mode==='다맥'?HS_BOSS_PRESETS.dmax[boss.id]:HS_BOSS_PRESETS.special[boss.id];
+  const key=mode==='다맥'?'dmax':'special';
+  const legacy=HS_BOSS_PRESETS[key][boss.id], s24=S24_BOSS_PRESETS[key][boss.id];
+  const sets=s24&&legacy?[...legacy,s24]:legacy;
   rot.dataset.mixed='';rot.dataset.failed='';rot.dataset.tight='';rot.innerHTML='';
-  if(!sets||sets.length!==2){
+  if(!sets||sets.length<2){
     rot.dataset.failed='1';rot.innerHTML='<p class="empty">이 보스의 사전 추천 조합이 없습니다.</p>';
     note.textContent='전체 태그 기준 사전 계산 데이터를 확인해 주세요.';return;
   }
-  const laneCell=(ci,plan)=>{
-    const c=MYPOOL[ci],k=c&&tagNo(c),used=c&&plan.some(r=>r&&r.c.id===c.id),art=c&&tagArt(c),
+  const laneCell=(ci,used)=>{
+    const c=MYPOOL[ci],k=c&&tagNo(c),art=c&&tagArt(c),
       bg=art?'var(--art) center/cover':c?'linear-gradient(135deg,'+COLOR[c.t[0]]+'CC,rgba(12,7,34,.9))':'rgba(30,19,73,.8)';
     return '<div class="lane-c'+(used?'':' dim')+' '+(c?artCls(c):'')+'"><span class="lane-f"><span class="lane-i" style="background:'+bg+'"></span>'+(k?'<b class="fl-no s'+c.s+'">'+k+'</b>':'')+'</span>'
       +'<span class="lane-t"><span class="ln">'+(c?c.n:'—')+'</span><span class="lt'+(used?'':' sp')+'">'+(used?'공격':'예비')+'</span></span></div>';
@@ -6538,15 +6531,16 @@ function renderHsBossPreset(boss,rot,note){
   const pack=(p,label,planLabel)=>{
     const plan=p[1].map(x=>hsPresetRow(x,boss));if(plan.some(x=>!x))return null;
     const need=hsPackNeed(p[0]).map(([ci,n])=>MYPOOL[ci].n+' ×'+n).join(' · ');
-    rot.appendChild(el('<div class="lane"><span class="lane-h">'+label+' <i>가져갈 태그 3장</i>'+(need?' · <b class="lane-need">'+need+' 필요</b>':'')+'</span><div class="lane-g">'+p[0].map(ci=>laneCell(ci,plan)).join('')+'</div></div>'));
+    const slots=[];p[1].forEach(([ci],t)=>slots.push(p[0].findIndex((v,j)=>v===ci&&(t===0||j!==slots[t-1]))));
+    rot.appendChild(el('<div class="lane"><span class="lane-h">'+label+' <i>가져갈 태그 3장</i>'+(need?' · <b class="lane-need">'+need+' 필요</b>':'')+'</span><div class="lane-g">'+p[0].map((ci,j)=>laneCell(ci,slots.includes(j))).join('')+'</div></div>'));
     plan.forEach((r,i)=>{const n=el(slotHTML(r,i,i===2&&plan[0].c.id===r.c.id,boss,false,true));n.dataset.plan=planLabel;rot.appendChild(n)});
     return plan;
   };
-  rot.appendChild(el(hsTabs()));bindHsTabs(rot);
-  const i=hsRec[mode]||0;
+  const i=hsRec[mode]===2&&!s24?0:(hsRec[mode]||0);
+  rot.appendChild(el(hsTabs(!!s24,i)));bindHsTabs(rot);
   [sets[i]].forEach(set=>{
     const no=i+1;
-    rot.appendChild(el('<p class="tab-note"><b>추천 '+(i?'B':'A')+'</b> · 전체 태그 기준 사전 계산</p>'));
+    rot.appendChild(el('<p class="tab-note"><b>추천 '+['A','B','S24'][i]+'</b> · '+(i===2?'6성 없는 S24 가방 기준':'전체 태그 기준 사전 계산')+'</p>'));
     if(mode==='다맥'){
       const plan=pack(set[0],'3장 조합',no+'세트');
       if(plan)rot.appendChild(el('<div class="total"><div class="tsum on"><span class="tl">'+(set[1]?set[1]+'턴 격파':'격파 미달')+'</span><b>'+Math.round(plan.reduce((a,r)=>a+(r.dmg||0),0))+'</b><span class="tl2">3턴 화력지수 합</span></div></div>'));
@@ -6555,9 +6549,11 @@ function renderHsBossPreset(boss,rot,note){
       if(a&&b)rot.appendChild(el('<div class="total"><div class="tsum on"><span class="tl">'+(set[2]?set[2]+'턴 격파':'격파 미달')+'</span><b>'+Math.round([...a,...b].reduce((v,r)=>v+(r.dmg||0),0))+'</b><span class="tl2">2인 6회 공격 화력지수 합</span></div></div>'));
     }
   });
-  note.innerHTML=mode==='다맥'
-    ?'보유 태그·지정 태그와 무관한 <b>전체 태그 기준 사전 계산</b> · 최대 룰렛·서포트 ON·다이맥스 Lv5.'
-    :'보스 실제 HP ×2를 함께 공격 · 최대 룰렛·Z70·서포트 없음.'+' 1턴 ★2·★3 약점 공격 · 대기 피해 60% 가정·실전 미검증. 낮은 룰렛에서는 격파에 미달할 수 있어요.';
+  note.innerHTML=i===2
+    ?'6성 없는 <b>S24 가방 기준</b> · 보유 여부와 무관한 사전 계산 · 최대 룰렛·Z70·다이맥스 Lv5 · '+(mode==='다맥'?'서포트 ON':'서포트 없음 · 보스 HP ×2')+' · 대기 피해 60% 가정·실전 미검증.'+(mode==='스페셜'&&['2-6-가이오가','3-6-솔가레오'].includes(boss.id)?' 1턴 성급 예외 적용.':'')
+    :mode==='다맥'
+      ?'보유 태그·지정 태그와 무관한 <b>전체 태그 기준 사전 계산</b> · 최대 룰렛·서포트 ON·다이맥스 Lv5.'
+      :'보스 실제 HP ×2를 함께 공격 · 최대 룰렛·Z70·서포트 없음.'+' 1턴 저에너지 약점 공격 · 대기 피해 60% 가정·실전 미검증. 낮은 룰렛에서는 격파에 미달할 수 있어요.';
 }
 
 
@@ -6583,7 +6579,7 @@ function renderRotation(){
   const rotPick=pickUsable(boss);
   let seq=buildSeq(boss, rotPick?rotPick.id:null, false, true);
   const scoreSeq=tagClass==='B'?buildSeq(boss, rotPick?rotPick.id:null, false, false, true, seq):null;
-  if(scoreSeq&&hsRec[mode])seq=scoreSeq;
+  if(scoreSeq&&hsRec[mode]===1)seq=scoreSeq;
   rot.dataset.mixed=seq.mixed?'1':'';rot.dataset.failed=seq.failed?'1':'';
   rot.dataset.tight=seq.tight?'1':'';
   if(seq.failed){rot.innerHTML=(tagClass==='B'?hsTabs():'')+'<p class="empty">처치 가능한 추천 조합 없음</p>';bindHsTabs(rot);note.textContent=(seq.mixed?'화력태그 + 하이스코어태그를 함께 계산했습니다. ':'')+'보유 태그로 3턴 처치 가능한 조합을 찾지 못했습니다.';return;}
@@ -6614,7 +6610,7 @@ function renderRotation(){
       need=plan.ko2?2:3, t2=Math.round((plan[0]?plan[0].dmg:0)+(plan[1]?plan[1].dmg:0)), holdTxt=minHit>=9?'끄떡없음':minHit+'대까지';
     rot.appendChild(el(`<div class="total"><div class="tsum on"><span class="tl">${plan.koMiss?'단독 격파 미달':plan.ko2?'2턴 격파':'3턴 격파'}</span><b>${plan.ko2?t2:sum(plan)}</b><span class="tl2">${plan.ko2?'1·2턴 피해 합':'3턴 피해 합'} · 최대 받는 ×${worst(plan)}${plan.tight&&!plan.scoreOnly?' · 15% 여유 없음':''}</span></div><div class="tsum"><span class="tl">필드 내구</span><b>${holdTxt}</b><span class="tl2">${plan.risky?'버티는 태그가 모자랍니다':`이번 계획에서 <b style="color:var(--ink)">${need}대</b>를 맞습니다`}</span></div></div>`));
   };
-  drawPlan(seq,tagClass==='B'?'추천 '+(hsRec[mode]?'B':'A'):null,seq.scoreOnly?'낮은 에너지·약점·룰렛을 우선합니다.':'15% 여유 피해를 우선합니다.');
+  drawPlan(seq,tagClass==='B'?'추천 '+(hsRec[mode]===1?'B':'A'):null,seq.scoreOnly?'낮은 에너지·약점·룰렛을 우선합니다.':'15% 여유 피해를 우선합니다.');
 
   const nr=seq.filter(r=>r.rand).length;
   const gtxt = (gims.length
@@ -7067,13 +7063,16 @@ const hsNeed2=()=>{
   const out=new Map();
   for(const b of BOSSES){
     if(!foeSets[b.s])continue;
-    for(const m of ['dmax','special'])
-      HS_BOSS_PRESETS[m][b.id]?.forEach((set,i)=>set.slice(0,m==='dmax'?1:2).forEach(([ids],p)=>{
+    for(const m of ['dmax','special']){
+      const legacy=HS_BOSS_PRESETS[m][b.id]||[],s24=S24_BOSS_PRESETS[m][b.id];
+      const sets=s24?[...legacy,s24]:legacy;
+      sets.forEach((set,i)=>set.slice(0,m==='dmax'?1:2).forEach(([ids],p)=>{
         for(const [ci,n] of hsPackNeed(ids)){
-          const c=MYPOOL[ci],name=b.s+'탄 '+b.n+' ★'+b.r+' · '+(m==='dmax'?'다이맥스':'스페셜태그배틀')+' · 추천 '+(i?'B':'A')+(m==='special'?' · '+(p+1)+'P':'')+' · '+c.n+' '+n+'장 필요';
+          const c=MYPOOL[ci],name=b.s+'탄 '+b.n+' ★'+b.r+' · '+(m==='dmax'?'다이맥스':'스페셜태그배틀')+' · 추천 '+['A','B','S24'][i]+(m==='special'?' · '+(p+1)+'P':'')+' · '+c.n+' '+n+'장 필요';
           const a=out.get(c.id)||[];a.push(name);out.set(c.id,a);
         }
       }));
+    }
   }
   return _hsNeed2[key]=out;
 };
@@ -10249,11 +10248,11 @@ function renderAll(){
     const BS=bestSet(), need=BS.size;
     const have=[...BS.keys()].filter(id=>owned.has(id)).length;
     bh.innerHTML=`<b>BEST-${tagClass}${need}</b> 핵심 태그 <b style="color:${have===need?'var(--ok)':'var(--star)'}">${have}/${need}</b>`
-      +` · 53보스 전체 기준 · <b>${CLASSES[tagClass].label}(${CLASSES[tagClass].sub})</b> 용입니다`; }
+      +` · 2·3탄 123판 기준 · <b>${CLASSES[tagClass].label}(${CLASSES[tagClass].sub})</b> 용입니다`; }
   else if(bh){
     const count=bag=>[...bag.keys()].reduce((n,id)=>n+Math.min(bag.cnt(id),owned.cnt(id)),0);
     const summary=(label,bag,desc)=>`<b>${label}</b> ${desc} <b style="color:${count(bag)===bag.total?'var(--ok)':'var(--star)'}">${count(bag)}/${bag.total}</b>장`;
-    bh.innerHTML=summary('B45',BESTB45,'지역배틀·스피드')+'<br>'+summary('S45',BESTS45,'다이맥스·스페셜태그배틀')+' · 2장 필요 2종';
+    bh.innerHTML=summary('B45',BESTB45,'지역배틀·스피드')+'<br>'+summary('S24',BESTS24,'다이맥스·스페셜태그배틀 · 6성 제외')+' · 2장 필요 2종';
   }
 }
 
