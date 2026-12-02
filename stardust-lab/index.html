@@ -8,7 +8,7 @@
 <meta name="description" content="포켓몬 태그스타 스타더스트 1탄·2탄 ★6·★5 보스 공략. 보유 태그로 3턴 로테이션과 서포트 티켓을 추천합니다.">
 <meta name="theme-color" content="#120B2E">
 <meta name="color-scheme" content="dark">
-<meta name="version" content="3.124.16">
+<meta name="version" content="3.124.17">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 
@@ -3835,8 +3835,8 @@ const TAGSET=new Set(TAGART);
 
 const tagArt=b=>TAGSET.has(b.s+'-'+b.r+'-'+b.n)?b.s+'-'+b.r+'-'+b.n:null;
 
-const VERSION='3.124.16';
-const BUILT='2026-12-02';
+const VERSION='3.124.17';
+const BUILT='2026-12-03';
 
 
 
@@ -3847,7 +3847,7 @@ const BUILT='2026-12-02';
 
 
 
-const WHATSNEW='B45·S24에서 부족한 태그를 확인하고 2장 필요한 태그의 보유 수량을 등록할 수 있어요.';
+const WHATSNEW='화력태그 지역배틀에서 기존 추천으로 격파하기 어려우면 다른 보유 태그 조합을 찾아요.';
 
 
 
@@ -5587,6 +5587,21 @@ function assignPlans(cols, foeOf, boss, force, pins,mixed=false,scoreOnly=false,
   if(sel) sel.forcedOK=forcedOK;
   
   if(!sel){ const l=build(null); sel=cols.map((at,i)=> l[i]&&l[i][0] || null); }
+  
+  if(tagClass==='A'&&mode==='지역'&&!force&&!pins?.some(Boolean)&&!mixed&&!scoreOnly&&!avoid&&cols.length===3&&cols.indexOf('B')===1&&cols.every(foeOf)&&hsLocalSim(sel,cols,foeOf,boss)[0]){
+    const F=cols.map(foeOf),G=new Set(GIMX),L=F.map((f,j)=>foeCands(f,boss,j===1,F.filter((_,k)=>k!==j),G).slice(0,25));
+    let best,k;
+    for(const a of L[0])for(const b of L[1])for(const c of L[2]){
+      if(b.sv)continue;
+      const s=[a,b,c],ids=s.map(r=>r.c.id),g=s.map(r=>r.m.tagx).filter(Boolean);
+      if(new Set(g).size!==g.length||ids.some(id=>ids.filter(x=>x===id).length>owned.cnt(id)))continue;
+      const v=hsLocalSim(s,cols,foeOf,boss);
+      if(v[0])continue;
+      const q=[-v[2],v[3],a.sv+c.sv,-b.dmg,-a.dmg-c.dmg];
+      if(!k||hsCompare(q,k)<0){best=s;k=q;}
+    }
+    if(best)sel=Object.assign(best,{forcedOK:null});
+  }
   if(tagClass==='B'&&mode==='지역'){
     const known=cols.every(foeOf),none=cols.every(at=>at==='B'||!foeOf(at));
     const failed=known?hsLocalSim(sel,cols,foeOf,boss,!scoreOnly,scoreOnly)[0]!==0
