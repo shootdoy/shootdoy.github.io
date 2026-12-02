@@ -8,7 +8,7 @@
 <meta name="description" content="포켓몬 태그스타 스타더스트 1탄·2탄 ★6·★5 보스 공략. 보유 태그로 3턴 로테이션과 서포트 티켓을 추천합니다.">
 <meta name="theme-color" content="#120B2E">
 <meta name="color-scheme" content="dark">
-<meta name="version" content="3.124.15">
+<meta name="version" content="3.124.16">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 
@@ -1635,10 +1635,7 @@ font-family:var(--mono);font-size:8px;font-weight:700;letter-spacing:.04em;
 background:linear-gradient(180deg,#FFD34A,#E09A16);color:#241300;
 box-shadow:0 1px 4px rgba(0,0,0,.55)}
 .ctag[aria-pressed="false"] .b23{opacity:.75}
-.ctag .b23.rec{background:linear-gradient(180deg,#7DF3C0,#25B37C);color:#04231A}\n.ctag .b23.need2{background:linear-gradient(180deg,#7FD2FF,#3292E8);color:#061A2B;
-cursor:pointer;display:inline-flex;align-items:center;min-height:27px;padding:5px 8px;font-size:9px}
-.hs-need-list{margin:0 0 5px;padding-left:22px;color:var(--ink);line-height:1.8;font-size:13px}
-.hs-need-list li{margin-bottom:5px}
+.ctag .b23.rec{background:linear-gradient(180deg,#7DF3C0,#25B37C);color:#04231A}
 .ctag .cn{font-size:13.5px;font-weight:700;color:#fff;line-height:1.15;
 text-shadow:0 1px 4px rgba(0,0,0,.85);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ctag .cm{display:flex;align-items:center;gap:4px}
@@ -3149,17 +3146,6 @@ font-family:var(--mono);font-size:11.5px;color:var(--ink-dim)}
   </div>
 </div>
 
-<div class="pickmodal" id="hsNeedModal" hidden>
-  <div class="pickbox" role="dialog" aria-modal="true" aria-labelledby="hsNeedTitle">
-    <div class="pickhead">
-      <b id="hsNeedTitle">보스 추천 ×2</b>
-      <button type="button" class="qrx" id="hsNeedClose" aria-label="닫기">✕</button>
-    </div>
-    <p class="tab-note">아래 조합은 한 플레이어가 같은 실물 태그를 2장 이상 사용해요. 1P와 2P 사이에는 태그를 옮겨 쓸 수 있어요. 추천 S24는 6성 없는 S24 가방과 연동되며, 기존 A/B는 별도 조합이에요.</p>
-    <ul class="hs-need-list" id="hsNeedList"></ul>
-  </div>
-</div>
-
 <div class="pickmodal" id="foeModal" hidden>
   <div class="pickbox" role="dialog" aria-modal="true" aria-labelledby="foePickH">
     <div class="pickhead">
@@ -3849,8 +3835,8 @@ const TAGSET=new Set(TAGART);
 
 const tagArt=b=>TAGSET.has(b.s+'-'+b.r+'-'+b.n)?b.s+'-'+b.r+'-'+b.n:null;
 
-const VERSION='3.124.15';
-const BUILT='2026-11-29';
+const VERSION='3.124.16';
+const BUILT='2026-12-02';
 
 
 
@@ -3861,7 +3847,7 @@ const BUILT='2026-11-29';
 
 
 
-const WHATSNEW='6성 태그 없이 2·3탄 보스에 도전할 수 있는 S24 추천 가방을 추가했어요.';
+const WHATSNEW='B45·S24에서 부족한 태그를 확인하고 2장 필요한 태그의 보유 수량을 등록할 수 있어요.';
 
 
 
@@ -5239,7 +5225,7 @@ const chip=(c,o={})=>{
       +(tagClass==='A'&&bestSet().has(c.id)?`<span class="b23">A${bestSet().size}</span>`:'')
       +(tagClass==='B'&&BESTB45.has(c.id)?'<span class="b23">B45</span>':'')
       +(tagClass==='B'&&BESTS24.has(c.id)?`<span class="b23">S24${BESTS24.cnt(c.id)>1?' ×2':''}</span>`:'')
-      +(o.need2?'<span class="b23 need2" title="눌러서 2장이 필요한 보스의 A/B 추천 확인">보스 추천 ×2</span>':'')}</span>
+      +(o.qty>1?`<span class="b23">보유 ×${o.qty}</span>`:'')}</span>
     <span class="cn">${c.n}</span>
     <span class="cm"><span class="cr">★${c.r}</span>${c.t.map(x=>
       `<i class="ci ${TK[x]}" title="${x}"></i>`).join('')}
@@ -7056,42 +7042,6 @@ function renderDexBestMsg(txt){
 
 
 const hsPackNeed=ids=>[...new Set(ids)].map(ci=>[ci,ids.filter(x=>x===ci).length]).filter(x=>x[1]>1);
-const _hsNeed2={};
-const hsNeed2=()=>{
-  const key=JSON.stringify(foeSets);
-  if(_hsNeed2[key])return _hsNeed2[key];
-  const out=new Map();
-  for(const b of BOSSES){
-    if(!foeSets[b.s])continue;
-    for(const m of ['dmax','special']){
-      const legacy=HS_BOSS_PRESETS[m][b.id]||[],s24=S24_BOSS_PRESETS[m][b.id];
-      const sets=s24?[...legacy,s24]:legacy;
-      sets.forEach((set,i)=>set.slice(0,m==='dmax'?1:2).forEach(([ids],p)=>{
-        for(const [ci,n] of hsPackNeed(ids)){
-          const c=MYPOOL[ci],name=b.s+'탄 '+b.n+' ★'+b.r+' · '+(m==='dmax'?'다이맥스':'스페셜태그배틀')+' · 추천 '+['A','B','S24'][i]+(m==='special'?' · '+(p+1)+'P':'')+' · '+c.n+' '+n+'장 필요';
-          const a=out.get(c.id)||[];a.push(name);out.set(c.id,a);
-        }
-      }));
-    }
-  }
-  return _hsNeed2[key]=out;
-};
-
-
-const hsNeedModal=document.getElementById('hsNeedModal');
-function showHsNeed2(c){
-  const rows=hsNeed2().get(c.id)||[];
-  document.getElementById('hsNeedTitle').textContent=c.n+' · 보스 추천 ×2';
-  const list=document.getElementById('hsNeedList');list.innerHTML='';
-  rows.forEach(name=>{const li=document.createElement('li');li.textContent=name;list.appendChild(li)});
-  hsNeedModal.hidden=false;
-  const close=document.getElementById('hsNeedClose');
-  if(close.focus)close.focus();
-}
-document.getElementById('hsNeedClose').addEventListener('click',()=>hsNeedModal.hidden=true);
-hsNeedModal.addEventListener('click',e=>{if(e.target===hsNeedModal)hsNeedModal.hidden=true});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!hsNeedModal.hidden)hsNeedModal.hidden=true});
-
 
 function renderRoster(){
   const host=document.getElementById('roster'); host.innerHTML='';
@@ -7114,19 +7064,15 @@ function renderRoster(){
       <div class="pool"></div></details>`);
     const pool=d.querySelector('.pool');
     list.forEach(c=>{
-      const need2=tagClass==='B'&&hsNeed2().has(c.id);
-      const n=el(chip(c,{no:true,pressed:owned.has(c.id),need2}));
-      if(need2)n.querySelector('.b23.need2').addEventListener('click',e=>{
-        e.preventDefault();e.stopPropagation();
-        showHsNeed2(c);
-      });
+      const max=tagClass==='B'?Math.max(1,BESTB45.cnt(c.id),BESTS24.cnt(c.id),owned.cnt(c.id)):1;
+      const n=el(chip(c,{no:true,pressed:owned.has(c.id),qty:owned.cnt(c.id)}));
       n.addEventListener('click',()=>{ if(dexCalcBusy) return;
-        owned.has(c.id)?owned.delete(c.id):owned.setCnt(c.id,1);
+        owned.cycle(c.id,max);
         save(); renderAll()});
       pool.appendChild(n);
     });
     d.querySelectorAll('[data-b]').forEach(btn=>btn.addEventListener('click',()=>{
-      list.forEach(c=>btn.dataset.b==='on'?owned.setCnt(c.id,1):owned.delete(c.id));save();renderAll()}));
+      list.forEach(c=>btn.dataset.b==='on'?owned.setCnt(c.id,Math.max(1,owned.cnt(c.id))):owned.delete(c.id));save();renderAll()}));
     host.appendChild(d);
   });
   document.getElementById('rs1').setAttribute('aria-pressed',rosterSet==='1');
@@ -10252,7 +10198,11 @@ function renderAll(){
   else if(bh){
     const count=bag=>[...bag.keys()].reduce((n,id)=>n+Math.min(bag.cnt(id),owned.cnt(id)),0);
     const summary=(label,bag,desc)=>`<b>${label}</b> ${desc} <b style="color:${count(bag)===bag.total?'var(--ok)':'var(--star)'}">${count(bag)}/${bag.total}</b>장`;
-    bh.innerHTML=summary('B45',BESTB45,'지역배틀·스피드')+'<br>'+summary('S24',BESTS24,'다이맥스·스페셜태그배틀 · 6성 제외')+' · 2장 필요 2종';
+    const missing=bag=>[...bag.keys()].filter(id=>bag.cnt(id)>owned.cnt(id)).map(id=>{
+      const c=MYPOOL.find(p=>p.id===id), n=bag.cnt(id)-owned.cnt(id);
+      return c?(c.s==='공통'?'공통':c.s+'탄')+' '+c.n+' '+rlab(c.r)+' ×'+n:id+' ×'+n;
+    }).join(' · ')||'없음';
+    bh.innerHTML=summary('B45',BESTB45,'지역배틀·스피드')+'<br>추가 필요: '+missing(BESTB45)+'<br>'+summary('S24',BESTS24,'다이맥스·스페셜태그배틀 · 6성 제외')+'<br>추가 필요: '+missing(BESTS24);
   }
 }
 
