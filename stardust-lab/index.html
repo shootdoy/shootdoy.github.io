@@ -8,7 +8,7 @@
 <meta name="description" content="포켓몬 태그스타 스타더스트 1탄·2탄 ★6·★5 보스 공략. 보유 태그로 3턴 로테이션과 서포트 티켓을 추천합니다.">
 <meta name="theme-color" content="#120B2E">
 <meta name="color-scheme" content="dark">
-<meta name="version" content="3.124.19">
+<meta name="version" content="3.124.20">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 
@@ -3835,8 +3835,8 @@ const TAGSET=new Set(TAGART);
 
 const tagArt=b=>TAGSET.has(b.s+'-'+b.r+'-'+b.n)?b.s+'-'+b.r+'-'+b.n:null;
 
-const VERSION='3.124.19';
-const BUILT='2026-12-03';
+const VERSION='3.124.20';
+const BUILT='2026-12-04';
 
 
 
@@ -3847,7 +3847,7 @@ const BUILT='2026-12-03';
 
 
 
-const WHATSNEW='지역배틀 화력태그 추천에서 같은 기믹을 가진 태그가 겹치지 않도록 개선했어요.';
+const WHATSNEW='카메라 인식에서 내 기억과 이름을 함께 확인해 후보를 골라요.';
 
 
 
@@ -9320,11 +9320,40 @@ function camSeeds(){
   return out;
 }
 const camSeed=camSeeds();
-function camGuess(h){
+const camKnown=new Map(FOEPOOL.map(p=>[p.id,p.n]));
+function camUseful(h){
+  if(!/^[0-9a-f]{16}$/.test(h||'')) return false;
+  const n=camDist(h,'0000000000000000'); return n>=8&&n<=56;
+}
+function camGuess(h,rows=camSeed.concat(camMem),limit=3){
   const seen=new Map();
-  camSeed.concat(camMem).forEach(m=>{ const d=camDist(h,m.h);
+  if(!camUseful(h)) return [];
+  rows.forEach(m=>{ if(!camKnown.has(m.id)||!camUseful(m.h)) return;
+    const d=camDist(h,m.h);
     if(!seen.has(m.id)||d<seen.get(m.id)) seen.set(m.id,d); });
-  return [...seen].filter(([,d])=>d<=CAM_NEAR).sort((a,b)=>a[1]-b[1]).slice(0,3);
+  return [...seen].filter(([,d])=>d<=CAM_NEAR).sort((a,b)=>a[1]-b[1]).slice(0,limit);
+}
+
+
+
+function camRank(h,best){
+  const rank=Object.keys(best).sort((a,b)=>best[b]-best[a]);
+  const all=camGuess(h,camMem.concat(camSeed),Infinity), local=camGuess(h,camMem,Infinity);
+  const name=id=>camKnown.get(id);
+  const strong=(r,max)=>r.length&&r[0][1]<=max&&!r.some(x=>name(x[0])!==name(r[0][0])&&x[1]<=r[0][1]+2);
+  const out=[], names=new Set();
+  const add=(id,d)=>{const n=name(id);if(n&&!names.has(n)&&names.size<3){names.add(n);out.push([id,d]);}};
+  const tpl=n=>{if(!n)return;const p=all.find(x=>name(x[0])===n);add(p?p[0]:FOEPOOL.find(x=>x.n===n)?.id,best[n]);};
+  const l=strong(local,8)?local[0]:null;
+  const agrees=p=>!rank.length||rank.slice(0,3).includes(name(p[0]));
+  const lead=l&&(l[1]===0||agrees(l))?l:strong(all,5)&&agrees(all[0])?all[0]:null;
+  if(lead)add(lead[0],null);
+  tpl(rank[0]);
+  if(!lead){const p=l&&!names.has(name(l[0]))?l:all.find(x=>!names.has(name(x[0])));if(p)add(p[0],null);}
+  rank.slice(0,3).forEach(tpl); all.forEach(x=>add(x[0],null));
+  const ids=new Set(out.map(x=>x[0]));
+  for(const p of FOEPOOL)if(names.has(p.n)&&!ids.has(p.id))out.push([p.id,best[p.n]]);
+  return out;
 }
 
 
@@ -9567,17 +9596,7 @@ function camScan(L,S,W,H,slot){
   const h0 = bestImg ? camHashArr(bestImg) : null;
   camLastH[slot]=h0;
   if(h0===null) return [];
-  
-  const out=[], seen={};
-  camGuess(h0).forEach(g=>{ if(!seen[g[0]]){ seen[g[0]]=1; out.push([g[0],null]); } });
-  
-
-  const rank=Object.keys(best).sort((a,b)=>best[b]-best[a]);
-  for(let i=0;i<rank.length&&out.length<3;i++){
-    const c=FOEPOOL.filter(p=>p.n===rank[i]);
-    for(let j=0;j<c.length&&out.length<3;j++) if(!seen[c[j].id]){ seen[c[j].id]=1; out.push([c[j].id,best[rank[i]]]); }
-  }
-  return out;
+  return camRank(h0,best);
 }
 
 
@@ -9597,8 +9616,9 @@ function camStop(){
   try{ if(camStream) camStream.getTracks().forEach(t=>t.stop()); }catch(e){}
   camStream=null;
 }
-function camHideUI(){
+function camHideUI(keep){
   camStop(); camAt=-1;
+  if(keep!==true)camLastH=[null,null];
   if(camModal) camModal.hidden=true;
   if(camCands) camCands.hidden=true;
   camStillOff();
@@ -9819,7 +9839,7 @@ function camTick(){
       
       if(camLocked(s)){ hits[s]=[]; ok++; continue; }
       const hit=camRead(frame,s);
-      const top=hit.length?hit[0][0]:null;
+      const top=hit.length?camKnown.get(hit[0][0]):null;
       const seen=camSeen[s];
       seen.push(top); if(seen.length>CAM_KEEP) seen.shift();
       hits[s]=hit;
@@ -9845,8 +9865,7 @@ function camWatchSay(){
     const seen=camSeen[s], top=seen.length?seen[seen.length-1]:null;
     if(!top) return '찾는 중…';
     let k=0; for(let i=seen.length-1;i>=0 && seen[i]===top;i--) k++;
-    const c=FOEPOOL.find(p=>p.id===top);
-    return (c?c.n:'?')+' '+Math.min(k,camHits)+'/'+camHits;
+    return top+' '+Math.min(k,camHits)+'/'+camHits;
   };
   camState.textContent='서브1 '+nm(0)+' · 서브2 '+nm(1);
 }
@@ -9868,9 +9887,9 @@ function camShowCands(rows){
       
 
 
-      const note = (d===null) ? '기억한 화면' : '닮음 '+Math.round(Math.max(0,d)*100)+'%';
+      const note = d===null?'기억한 화면':d===undefined?'같은 이름':'닮음 '+Math.round(Math.max(0,d)*100)+'%';
       return `<button class="camcand ${artCls(c)}" data-slot="${slot}" data-id="${id}">`
-        +`<i></i><b>${c.n}</b><span>★${c.r} · ${note}</span></button>`;
+        +`<i></i><b>${c.n}</b><span>${c.s==='공통'?'공통':c.s+'탄'} ★${c.r} · ${note}</span></button>`;
     }).join('');
     
 
@@ -9891,21 +9910,19 @@ function camToPick(slot){
   let at = (slot===0||slot===1) ? slot
          : (!foes[0] ? 0 : (!foes[1] ? 1 : camAt));
   if(at<0) at=0;
-  camHideUI();
+  camLastH[1-at]=null; camHideUI(true);
   foePickAt=at; foeChain=false; clearFoeQ(); renderFoes();
 }
 
-function camRemember(id){
-  
-  const h=camLastH&&camLastH[foePickAt];
-  if(!h||!id) return;
-  camMem.push({h,id}); camLastH[foePickAt]=null;
-  if(camMem.length>400) camMem=camMem.slice(-400);   
+function camLearn(slot,id){
+  const h=camLastH[slot]; camLastH[slot]=null;
+  if(!camUseful(h)||!camKnown.has(id)||camMem.some(x=>x.h===h&&x.id===id))return;
+  camMem.push({h,id}); if(camMem.length>400)camMem=camMem.slice(-400);
   camSave();
 }
+function camRemember(id){camLearn(foePickAt,id);}
 function camChoose(slot,id){
-  
-  if(camLastH[slot]){ camMem.push({h:camLastH[slot],id}); camLastH[slot]=null; camSave(); }
+  camLearn(slot,id);
   foes[slot]=id;
   track('foe_pick');   
   
