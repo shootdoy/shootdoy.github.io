@@ -8,7 +8,7 @@
 <meta name="description" content="포켓몬 태그스타 스타더스트 1탄·2탄 ★6·★5 보스 공략. 보유 태그로 3턴 로테이션과 서포트 티켓을 추천합니다.">
 <meta name="theme-color" content="#120B2E">
 <meta name="color-scheme" content="dark">
-<meta name="version" content="3.124.20">
+<meta name="version" content="3.124.21">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 
@@ -2509,6 +2509,16 @@ font-family:var(--mono);font-size:11.5px;color:var(--ink-dim)}
 
 <div id="viewHist" hidden>
   
+  <section id="sActivePool">
+    <details class="card">
+      <summary><b>액티브 풀 추천</b> · 3탄 실험</summary>
+      <p class="tab-note">독립 기기 A/B의 좌우 기록을 각각 합칩니다. 실제 배출만 차감합니다. 대만 3탄 사진 기반 가설이며 확률이 아닙니다.</p>
+      <div id="apObserver"></div>
+      <p class="tab-note">리셋은 관찰 구간만 초기화합니다. 최소 묶음 가설 기준이며 더 큰 조합·보충·미관찰 배출은 별도로 고려해야 합니다.</p>
+    </details>
+  </section>
+
+  
 
 
 
@@ -3835,7 +3845,7 @@ const TAGSET=new Set(TAGART);
 
 const tagArt=b=>TAGSET.has(b.s+'-'+b.r+'-'+b.n)?b.s+'-'+b.r+'-'+b.n:null;
 
-const VERSION='3.124.20';
+const VERSION='3.124.21';
 const BUILT='2026-12-04';
 
 
@@ -3847,7 +3857,7 @@ const BUILT='2026-12-04';
 
 
 
-const WHATSNEW='카메라 인식에서 내 기억과 이름을 함께 확인해 후보를 골라요.';
+const WHATSNEW='기기 두 대의 6성 출현과 배출을 기록하고 남은 후보를 비교할 수 있어요.';
 
 
 
@@ -8865,6 +8875,86 @@ document.getElementById('hWipeYes').addEventListener('click',()=>{
 });
 renderHRange(); renderHCur(); renderHList();
 
+
+
+
+
+
+const AP_NAMES=["루기아","칠색조","솔가레오","루나아라","개굴닌자","제라오라","무한다이노","케르디오","오롱털","지가르데"];
+const AP_PACKS=[[2,2,1,1],[4,6,6],[3,0,0],[8,8,7,7],[3,9,9],[3,8,8],[2,5,7,7],[1,6,0,4]];
+function apAnalyze(events){
+  const count=()=>Array(10).fill(0), out=count(), need=count(), seen=count();
+  const current=events.slice(events.map(e=>e.k).lastIndexOf('reset')+1);
+  for(const e of current){
+    if(e.k==='seen'){need[e.i]=Math.max(need[e.i],out[e.i]+1);seen[e.i]++;}
+    if(e.k==='out'){out[e.i]++;need[e.i]=Math.max(need[e.i],out[e.i]);seen[e.i]=0;}
+  }
+  let matches=[], best=9, total=0;
+  for(let mask=1;mask<256;mask++){
+    const n=count(), packs=[];
+    for(let a=0;a<8;a++)if(mask&(1<<a)){packs.push(a+1);for(const i of AP_PACKS[a])n[i]++;}
+    if(!n.every((v,i)=>v>=need[i]))continue;
+    total++;
+    if(packs.length>best)continue;
+    if(packs.length<best){matches=[];best=packs.length;}
+    matches.push({packs,left:n.map((v,i)=>v-out[i])});
+  }
+  const rows=AP_NAMES.map((name,i)=>({name,i,seen:seen[i],out:out[i],
+    min:matches.length?Math.min(...matches.map(m=>m.left[i])):null,
+    max:matches.length?Math.max(...matches.map(m=>m.left[i])):null
+  })).filter(r=>r.seen||r.max>0).sort((a,b)=>Number(!!b.seen)-Number(!!a.seen)||(b.min||0)-(a.min||0)||(b.max||0)-(a.max||0)||a.i-b.i);
+  return {current,matches,rows,out,need,seen,best,total};
+}
+const AP_KEY=KEY+':activepool3';
+let apLogs=[[],[]], apMachine=0, apKind='seen', apAsk=false, apSaved=true;
+try{
+  const raw=JSON.parse(localStorage.getItem(AP_KEY)||'null');
+  if(Array.isArray(raw)&&raw.length===2&&raw.every(a=>Array.isArray(a)&&a.every(e=>e&&(e.k==='reset'||(['seen','out'].includes(e.k)&&Number.isInteger(e.i)&&e.i>=0&&e.i<10)))))apLogs=raw;
+}catch(e){apSaved=false}
+function apStore(){
+  try{localStorage.setItem(AP_KEY,JSON.stringify(apLogs));apSaved=true}catch(e){apSaved=false}
+}
+function apRender(){
+  const host=document.getElementById('apObserver');if(!host)return;
+  const rs=apLogs.map(apAnalyze), cur=rs[apMachine];
+  const btn=(a,v,t,on=false)=>`<button type="button" data-ap="${a}" data-av="${v}" aria-pressed="${on}">${t}</button>`;
+  const sw=(label,body)=>`<div class="setsw" role="group" aria-label="${label}">${body}</div>`;
+  const p=t=>'<p class="tab-note">'+t+'</p>';
+  const names=['A기','B기'], kind={seen:'출현',out:'배출'};
+  const qty=x=>x.name+' '+(x.min===x.max?x.max:x.min+'~'+x.max)+'장';
+  host.innerHTML=sw('기기',names.map((n,i)=>btn('machine',i,n,i===apMachine)).join(''))
+    +sw('입력',Object.entries(kind).map(([k,n])=>btn('kind',k,n,k===apKind)).join(''))
+    +[0,2,4,6,8].map(i=>sw('6성',AP_NAMES.slice(i,i+2).map((n,j)=>btn('tag',i+j,n)).join(''))).join('')
+    +sw('기록 관리',btn('undo',0,'입력 취소')+btn('reset',0,apAsk?'리셋 확인':'리셋')+(apAsk?btn('cancel',0,'유지'):''))
+    +p(cur.current.slice(-8).map(e=>kind[e.k]+' '+AP_NAMES[e.i]).join(' → ')||'기록 없음')
+    +(!apSaved?p('저장 실패 — 화면에만 기록됩니다.'):'')
+    +rs.map((r,i)=>{
+      const seen=r.rows.filter(x=>x.seen), rest=r.rows.filter(x=>!x.seen&&x.max>0);
+      const combos=r.matches.slice(0,12).map(m=>m.packs.join('+')).join(', ');
+      return '<div class="card"><b>'+names[i]+'</b> · 출현 '+r.current.filter(e=>e.k==='seen').length+'회 · 배출 '+r.out.reduce((a,b)=>a+b,0)+'장'
+        +(r.current.length?p('최근 출현: '+(seen.map(x=>x.name+' '+x.seen+'회').join(' · ')||'없음'))
+          +(r.matches.length?p('최소 '+r.best+'묶음: '+combos+(r.matches.length>12?' 외 '+(r.matches.length-12)+'개':'')+' / 전체 일치 '+r.total+'개')
+            +p('출현 후보: '+(seen.map(qty).join(' · ')||'없음'))+p('추가 후보: '+(rest.map(qty).join(' · ')||'없음'))
+            :p('모형 불일치 — 보충·누락·묶음 중복 가능'))
+          :p('기록 없음'))+'</div>';
+    }).join('');
+}
+function apInput(action,value){
+  if(action==='machine'){apMachine=Number(value);apAsk=false}
+  else if(action==='kind'){apKind=value;apAsk=false}
+  else if(action==='tag'){apLogs[apMachine].push({k:apKind,i:Number(value)});apAsk=false;apStore()}
+  else if(action==='undo'){apLogs[apMachine].pop();apAsk=false;apStore()}
+  else if(action==='reset'){
+    if(apAsk){apLogs[apMachine].push({k:'reset'});apAsk=false;apStore()}else apAsk=true;
+  }else if(action==='cancel')apAsk=false;
+  apRender();
+}
+const apHost=document.getElementById('apObserver');
+if(apHost)apHost.addEventListener('click',e=>{
+  const b=e&&e.target&&e.target.closest&&e.target.closest('[data-ap]');
+  if(b)apInput(b.dataset.ap,b.dataset.av);
+});
+apRender();
 
 
 
