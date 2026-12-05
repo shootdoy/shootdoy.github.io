@@ -8,7 +8,7 @@
 <meta name="description" content="포켓몬 태그스타 스타더스트 1탄·2탄 ★6·★5 보스 공략. 보유 태그로 3턴 로테이션과 서포트 티켓을 추천합니다.">
 <meta name="theme-color" content="#120B2E">
 <meta name="color-scheme" content="dark">
-<meta name="version" content="3.124.21">
+<meta name="version" content="3.124.22">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 
@@ -2998,6 +2998,7 @@ font-family:var(--mono);font-size:11.5px;color:var(--ink-dim)}
 
 
 
+<div class="pickmodal" id="apPackModal" hidden></div>
 <div class="pickmodal" id="tdxModal" hidden>
   <div class="pickbox" role="dialog" aria-modal="true" aria-labelledby="tdxHead">
     <div class="pickhead">
@@ -3845,8 +3846,8 @@ const TAGSET=new Set(TAGART);
 
 const tagArt=b=>TAGSET.has(b.s+'-'+b.r+'-'+b.n)?b.s+'-'+b.r+'-'+b.n:null;
 
-const VERSION='3.124.21';
-const BUILT='2026-12-04';
+const VERSION='3.124.22';
+const BUILT='2026-12-05';
 
 
 
@@ -3857,7 +3858,7 @@ const BUILT='2026-12-04';
 
 
 
-const WHATSNEW='기기 두 대의 6성 출현과 배출을 기록하고 남은 후보를 비교할 수 있어요.';
+const WHATSNEW='기기별 배출 태그와 수량을 확인하고 3탄 묶음 정보를 볼 수 있어요.';
 
 
 
@@ -8912,6 +8913,7 @@ try{
   if(Array.isArray(raw)&&raw.length===2&&raw.every(a=>Array.isArray(a)&&a.every(e=>e&&(e.k==='reset'||(['seen','out'].includes(e.k)&&Number.isInteger(e.i)&&e.i>=0&&e.i<10)))))apLogs=raw;
 }catch(e){apSaved=false}
 function apStore(){
+  apAsk=false;
   try{localStorage.setItem(AP_KEY,JSON.stringify(apLogs));apSaved=true}catch(e){apSaved=false}
 }
 function apRender(){
@@ -8919,39 +8921,50 @@ function apRender(){
   const rs=apLogs.map(apAnalyze), cur=rs[apMachine];
   const btn=(a,v,t,on=false)=>`<button type="button" data-ap="${a}" data-av="${v}" aria-pressed="${on}">${t}</button>`;
   const sw=(label,body)=>`<div class="setsw" role="group" aria-label="${label}">${body}</div>`;
-  const p=t=>'<p class="tab-note">'+t+'</p>';
+  const p=t=>'<p class="tab-note">'+t+'</p>', list=(label,items)=>p(label+': '+(items.join(' · ')||'없음'));
   const names=['A기','B기'], kind={seen:'출현',out:'배출'};
   const qty=x=>x.name+' '+(x.min===x.max?x.max:x.min+'~'+x.max)+'장';
   host.innerHTML=sw('기기',names.map((n,i)=>btn('machine',i,n,i===apMachine)).join(''))
     +sw('입력',Object.entries(kind).map(([k,n])=>btn('kind',k,n,k===apKind)).join(''))
     +[0,2,4,6,8].map(i=>sw('6성',AP_NAMES.slice(i,i+2).map((n,j)=>btn('tag',i+j,n)).join(''))).join('')
-    +sw('기록 관리',btn('undo',0,'입력 취소')+btn('reset',0,apAsk?'리셋 확인':'리셋')+(apAsk?btn('cancel',0,'유지'):''))
+    +sw('기록 관리',btn('packs',0,'묶음 정보')+btn('undo',0,'입력 취소')+btn('reset',0,apAsk?'리셋 확인':'리셋')+(apAsk?btn('cancel',0,'유지'):''))
     +p(cur.current.slice(-8).map(e=>kind[e.k]+' '+AP_NAMES[e.i]).join(' → ')||'기록 없음')
     +(!apSaved?p('저장 실패 — 화면에만 기록됩니다.'):'')
     +rs.map((r,i)=>{
-      const seen=r.rows.filter(x=>x.seen), rest=r.rows.filter(x=>!x.seen&&x.max>0);
-      const combos=r.matches.slice(0,12).map(m=>m.packs.join('+')).join(', ');
-      return '<div class="card"><b>'+names[i]+'</b> · 출현 '+r.current.filter(e=>e.k==='seen').length+'회 · 배출 '+r.out.reduce((a,b)=>a+b,0)+'장'
-        +(r.current.length?p('최근 출현: '+(seen.map(x=>x.name+' '+x.seen+'회').join(' · ')||'없음'))
+      const seen=r.rows.filter(x=>x.seen), rest=r.rows.filter(x=>!x.seen);
+      const combos=r.matches.slice(0,12).map(m=>m.packs.join('+')).join(', '), n=r.out.reduce((a,b)=>a+b,0);
+      return '<div class="card"><b>'+names[i]+'</b> · 출현 '+(r.current.length-n)+'회 · 배출 '+n+'장'
+        +list('배출 내역',r.out.flatMap((n,j)=>n?[AP_NAMES[j]+' '+n+'장']:[]))
+        +(r.current.length?list('최근 출현',seen.map(x=>x.name+' '+x.seen+'회'))
           +(r.matches.length?p('최소 '+r.best+'묶음: '+combos+(r.matches.length>12?' 외 '+(r.matches.length-12)+'개':'')+' / 전체 일치 '+r.total+'개')
-            +p('출현 후보: '+(seen.map(qty).join(' · ')||'없음'))+p('추가 후보: '+(rest.map(qty).join(' · ')||'없음'))
+            +list('출현 후보',seen.map(qty))+list('추가 후보',rest.map(qty))
             :p('모형 불일치 — 보충·누락·묶음 중복 가능'))
           :p('기록 없음'))+'</div>';
     }).join('');
 }
 function apInput(action,value){
+  if(action==='packs'){apPackOpen();return}
   if(action==='machine'){apMachine=Number(value);apAsk=false}
   else if(action==='kind'){apKind=value;apAsk=false}
-  else if(action==='tag'){apLogs[apMachine].push({k:apKind,i:Number(value)});apAsk=false;apStore()}
-  else if(action==='undo'){apLogs[apMachine].pop();apAsk=false;apStore()}
+  else if(action==='tag'){apLogs[apMachine].push({k:apKind,i:Number(value)});apStore()}
+  else if(action==='undo'){apLogs[apMachine].pop();apStore()}
   else if(action==='reset'){
-    if(apAsk){apLogs[apMachine].push({k:'reset'});apAsk=false;apStore()}else apAsk=true;
+    if(apAsk){apLogs[apMachine].push({k:'reset'});apStore()}else apAsk=true;
   }else if(action==='cancel')apAsk=false;
   apRender();
 }
+const apPackModal=document.getElementById('apPackModal');
+function apPackOpen(){
+  if(!apPackModal)return;
+  apPackModal.innerHTML='<div class="pickbox" role="dialog" aria-modal="true" aria-label="3탄 묶음 정보"><div class="pickhead"><b>3탄 묶음 정보</b><button class="qrx" aria-label="닫기">✕</button></div><div style="overflow:auto">'+AP_PACKS.map((pack,i)=>'<p class="tab-note"><b>'+(i+1)+'번 · '+pack.length+'장</b><br>'+[...new Set(pack)].map(j=>AP_NAMES[j]+' × '+pack.filter(k=>k===j).length).join(' · ')+'</p>').join('')+'<p class="qrnote">대만 3탄 사진 기반 가설 · 실제 공급 구성 미확인</p></div></div>';
+  apPackModal.hidden=false;
+  apPackModal.querySelector?.('button')?.focus();
+}
+apPackModal?.addEventListener('click',e=>{if(e?.target===apPackModal||e?.target?.closest?.('.qrx'))apPackModal.hidden=true});
+apPackModal?.addEventListener('keydown',e=>{if(e?.key==='Escape')apPackModal.hidden=true});
 const apHost=document.getElementById('apObserver');
-if(apHost)apHost.addEventListener('click',e=>{
-  const b=e&&e.target&&e.target.closest&&e.target.closest('[data-ap]');
+apHost?.addEventListener('click',e=>{
+  const b=e?.target?.closest?.('[data-ap]');
   if(b)apInput(b.dataset.ap,b.dataset.av);
 });
 apRender();
