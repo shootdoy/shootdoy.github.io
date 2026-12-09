@@ -8,7 +8,7 @@
 <meta name="description" content="포켓몬 태그스타 스타더스트 1탄·2탄 ★6·★5 보스 공략. 보유 태그로 3턴 로테이션과 서포트 티켓을 추천합니다.">
 <meta name="theme-color" content="#120B2E">
 <meta name="color-scheme" content="dark">
-<meta name="version" content="3.124.22">
+<meta name="version" content="3.124.24">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 
@@ -3846,8 +3846,8 @@ const TAGSET=new Set(TAGART);
 
 const tagArt=b=>TAGSET.has(b.s+'-'+b.r+'-'+b.n)?b.s+'-'+b.r+'-'+b.n:null;
 
-const VERSION='3.124.22';
-const BUILT='2026-12-05';
+const VERSION='3.124.24';
+const BUILT='2026-12-10';
 
 
 
@@ -3858,7 +3858,7 @@ const BUILT='2026-12-05';
 
 
 
-const WHATSNEW='기기별 배출 태그와 수량을 확인하고 3탄 묶음 정보를 볼 수 있어요.';
+const WHATSNEW='S24 스페셜태그배틀 추천을 새 전투 규칙으로 다시 계산했어요.';
 
 
 
@@ -3925,7 +3925,7 @@ const BESTA25=new Bag([['1-5-가로막구리',1],['1-5-거대코뿌리',1],['1-6
 
 
 const BESTS24=new Bag([["1-2-야돈",1],["1-3-채키몽",1],["1-3-포푸니",1],["1-5-거대코뿌리",1],["2-2-동미러",1],["2-2-모부기",1],["2-2-톱치",2],["2-3-동탁군",1],["2-3-비브라바",1],["2-3-킬리아",2],["2-3-파이숭이",1],["2-3-패리퍼",1],["2-5-갈가부기",1],["2-5-리피아",1],["2-5-알로라 나인테일",1],["2-5-초염몽",1],["3-3-액슨도",1],["3-5-니드퀸",1],["3-5-샹델라",1],["3-5-오롱털",1],["공통-R-루카리오",1],["공통-S-피카츄 (현장이벤트)",1]]);
-const S24_BOSS_PRESETS=(()=>{const a='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_',p='ApB4B7AQCCDCDChgAiAzB7COgQCBeCOCgAQiA2CDChgCiBNB7ChAiQArBNBSgQCAlA2B9ASAArBNCIgQCARCDCDQQCCDCDChAAiB8CPCPQQQApAzB4gSCB9CDCDQQQB7CDCOAQAARB7COQCQARB8B9QgCARB8DKQgCARCPCPQCQARCPCiQCiAzB4B7QCgApAzB4gCSAxBSCgQiAAxBeB9QAgAxA2BegASB7B9CggQiAzB9CggCiAxA2BSgQAA2BSB4gCQApBSB4gQCARCPCPQQCARCOCiQCiA2B9ChQCiA2B7COQgCARB7ChQiCArB8DKQgCArB8ChQCi',unpack=k=>{let s=p.slice(a.indexOf(k)*9,a.indexOf(k)*9+9),v=[...s].map(x=>a.indexOf(x)),ids=[v[0]*64+v[1],v[2]*64+v[3],v[4]*64+v[5]];return [ids,v.slice(6).map(n=>[ids[n>>4],(n&15)>>1,n&1])]},raw={"dmax":{"2-6-잠만보":"A","2-6-짜랑고우거":"B","2-5-마기라스":"C","2-5-메타그로스":"D","3-6-케르디오":"E","3-6-오롱털":"F","3-5-오롱털":"F","3-5-니드퀸":"G"},"special":{"2-6-가이오가":"HH","2-6-그란돈":"II","2-6-코라이돈":"JK","2-6-피카츄":"LL","2-6-잠만보":"MM","2-6-짜랑고우거":"NK","2-6-가디안":"OP","2-6-레시라무":"QR","2-6-제크로무":"ST","2-6-큐레무":"UV","3-6-루기아":"WW","3-6-칠색조":"XY","3-6-솔가레오":"Za","3-6-루나아라":"bW","3-6-개굴닌자":"cd","3-6-제라오라":"Se","3-6-무한다이노":"ff","3-6-케르디오":"gg","3-6-오롱털":"hi","3-6-지가르데":"jk"}};return Object.fromEntries(Object.entries(raw).map(([k,b])=>[k,Object.fromEntries(Object.entries(b).map(([id,s])=>[id,[...[...s].map(unpack),3]]))]));})();
+const S24_BOSS_PRESETS=(()=>{const a='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_',p='ApB4B7AQCCDCDChgAiAzB7COgQCBeCOCgAQiA2CDChgCiBNB7ChAiQArBNBSgQCAlA2CPASABNAlARAQiArBNCIgQCCOCDArAQiCDChCPAQACPCPBeAAACPCOCPAQAApAzB4gSCCDCDCPAAACDChCPASAB7CPCPAQAB7ARCPASACPCPARAAiCPCiARASiCDCDApAAiCDAzApASiBSAxCgAQiBeAxCPAQAAxA2BegASCPCPCgAAiBSCiCgASiBSCgCPAQABSCPCgAQiCICDA2AQiARCPCPQQCCPDKARAQiDKCiARASiBNChA2ASiB9ChA2ASiCDCDChAAiB8CDArAQiCDChArASi',unpack=k=>{let s=p.slice(a.indexOf(k)*9,a.indexOf(k)*9+9),v=[...s].map(x=>a.indexOf(x)),ids=[v[0]*64+v[1],v[2]*64+v[3],v[4]*64+v[5]];return [ids,v.slice(6).map(n=>[ids[n>>4],(n&15)>>1,n&1])]},raw={"dmax":{"2-6-잠만보":"A","2-6-짜랑고우거":"B","2-5-마기라스":"C","2-5-메타그로스":"D","3-6-케르디오":"E","3-6-오롱털":"F","3-5-오롱털":"F","3-5-니드퀸":"G"},"special":{"2-6-가이오가":"HI","2-6-그란돈":"JJ","2-6-코라이돈":"KL","2-6-피카츄":"MN","2-6-잠만보":"OO","2-6-짜랑고우거":"PQ","2-6-가디안":"RS","2-6-레시라무":"TT","2-6-제크로무":"TU","2-6-큐레무":"VW","3-6-루기아":"XX","3-6-칠색조":"YZ","3-6-솔가레오":"ab","3-6-루나아라":"cd","3-6-개굴닌자":"ee","3-6-제라오라":"ff","3-6-무한다이노":"gh","3-6-케르디오":"ij","3-6-오롱털":"kk","3-6-지가르데":"lm"}};return Object.fromEntries(Object.entries(raw).map(([k,b])=>[k,Object.fromEntries(Object.entries(b).map(([id,s])=>[id,[...[...s].map(unpack),3]]))]));})();
 
 
 const BESTB45=new Bag(["1-2-가라르 지그재구리","1-2-데덴네","1-2-울머기","1-3-가라르 직구리","1-3-골루그","1-3-누겔레온","1-3-포푸니","1-3-피카츄","1-4-두트리오","1-4-모스노우","1-4-쥬피썬더","1-4-포푸니라","1-5-에이스번","1-5-윈디","1-5-플라이곤","1-5-피카츄","2-2-갈모매","2-2-구구","2-2-랄토스","2-2-불꽃숭이","2-2-빠모","2-2-캐이시","2-3-루주라","2-3-윤겔라","2-3-파이숭이","2-5-갈가부기","2-5-알로라 나인테일","2-5-쥬피썬더","2-5-초염몽","2-5-토대부기","3-2-꼬링크","3-2-모래뱀","3-3-마그마","3-3-메탕구","3-5-나무킹","3-5-니드퀸","3-5-샹델라","3-5-액스라이즈","3-5-피죤투","3-5-피카츄","3-5-후딘","공통-R-루카리오","공통-S-따라큐","공통-S-루카리오","공통-S-피카츄 (현장이벤트)"]);
@@ -4443,6 +4443,45 @@ const holdN=(c,boss)=>{ for(let n=1;n<=3;n++) if(incN(c,boss,n)>=1) return n-1; 
 
 
 
+const SPECIAL_RAID_OBS={boss:'3-6-케르디오',tag:'2-2-랄토스',count:6,roulette:[20,10,20],damagePct:[25,28,37],bossHpPct:[75,47,10],activeHpPct:[2,2,2],bossEnergyMaxPct:10,teamAttack:true,won:true};
+function specialRaidTeam(deck,rows){
+  const slots=[],used=new Set();
+  for(const r of rows){
+    if(!r||r.rand)return null;
+    const eligible=(c,j)=>c.id===r.c.id&&j!==slots[slots.length-1];
+    let i=deck.findIndex((c,j)=>eligible(c,j)&&!used.has(j));
+    if(i<0)i=deck.findIndex(eligible);
+    if(i<0)return null;
+    slots.push(i);used.add(i);
+  }
+  return {deck,rows,slots};
+}
+
+
+
+
+function specialRaidEstimate(boss,teams,maxHp=boss.hp*2,first=true){
+  if(!teams.length||teams.some(p=>!p))return null;
+  const hp=teams.map(p=>p.deck.map(()=>1)),damage=[],attacks=[];let left=maxHp,ko=0;
+  for(let t=0;t<3&&left>0;t++){
+    const at=teams.map(p=>p.slots[t]),rows=teams.map(p=>p.rows[t]);let dealt=0,n=0;
+    const hit=i=>{const r=rows[i],j=at[i];if(!r||j==null||hp[i][j]<=0||left<=0)return;
+      const d=r.dmg*KHP;left-=d;dealt+=d;n++;};
+    rows.forEach((r,i)=>{if(r&&(first||r.c.sp>boss.sp))hit(i);});
+    if(left>0){
+      rows.forEach((r,i)=>{const j=at[i];if(r&&j!=null&&hp[i][j]>0)hp[i][j]=Math.max(0,hp[i][j]-(t===0?hitGim(r.c,boss):hitNorm(r.c,boss)));});
+      rows.forEach((r,i)=>{if(r&&!first&&r.c.sp<=boss.sp)hit(i);});
+    }
+    damage.push(dealt);attacks.push(n);if(left<=0)ko=t+1;
+  }
+  const remaining=Math.max(0,left),alive=hp.flat().filter(h=>h>0).length;
+  return {hp,damage,attacks,remaining,remainingPct:remaining/maxHp*100,alive,ko,
+    chanceCandidate:teams.length===2&&!ko&&damage.length===3&&remaining<=maxHp*.1&&alive>0};
+}
+
+
+
+
 
 
 
@@ -4461,7 +4500,7 @@ const MODES={
 
 
   '다맥'  :{n:'다이맥스 포켓몬', hp:1,    note:'보스 1마리만 나오는 모드. <b>실측 표본이 없어</b> 카드 스탯 그대로 계산합니다.'},
-  '스페셜':{n:'스페셜태그배틀',  hp:1.15, note:'2인 협동. 보스 실제 HP는 카드의 <b>약 ×2</b>인데, 파트너가 절반쯤 맡는다고 보고 <b>내 몫 ×1.15</b>로 계산합니다. 파트너가 약하면 이보다 오래 걸립니다.'}
+  '스페셜':{n:'스페셜태그배틀',  hp:1.15, note:'2인 협동. 보스 실제 HP는 카드의 <b>약 ×2</b>인데, 파트너가 절반쯤 맡는다고 보고 <b>내 몫 ×1.15</b>로 계산합니다. 파트너가 약하면 이보다 오래 걸립니다. 대기 피해·서포트 없음, 스피드 무관 선공 찬스.'}
 };
 let mode='지역';
 
@@ -4615,11 +4654,11 @@ const seqCan3=(a,b,c,bag=owned)=>seqCanFollow(a,b,bag)&&seqCanFollow(b,c,bag);
 
 function spareOf(boss, seq,mixed=false){
   if(seq.mixed&&!mixed)return withMixedOwned(()=>spareOf(boss,seq,true));
-  const uniq=[...new Map(seq.filter(r=>!r.rand).map(r=>[r.c.id,r])).values()];
+  const uniq=mode==='스페셜'&&seq.physical?seq.physical.map(c=>seq.find(r=>r.c.id===c.id)):[...new Map(seq.filter(r=>!r.rand).map(r=>[r.c.id,r])).values()];
   const pool0=ranked(boss).filter(r=>!uniq.some(u=>u.c.id===r.c.id));
   const poolSafe=pool0.filter(r=>survives3(r.c,boss));
-  const pool=poolSafe.length?poolSafe:pool0;
-  const fastPool=pool.filter(r=>r.c.sp>boss.sp);
+  const pool=mode==='스페셜'?pool0:poolSafe.length?poolSafe:pool0;
+  const fastPool=mode==='스페셜'?pool:pool.filter(r=>r.c.sp>boss.sp);
   const rows=uniq.length&&uniq.length<3
     ? (fastPool.length?fastPool:pool).slice(0,3-uniq.length) : [];
   return {uniq, rows, slow: rows.length>0 && !fastPool.length};
@@ -4641,7 +4680,7 @@ function withMixedOwned(fn){
   ownedSets.A.ids().forEach(id=>bag.set(id,Math.max(bag.cnt(id),ownedSets.A.cnt(id))));
   owned=bag;try{return fn.call(null)}finally{owned=prev}
 }
-function buildSeq(boss,force,mixed=false,preferSafe=true,scoreOnly=false,avoid=null){
+function buildSeq(boss,force,mixed=false,preferSafe=true,scoreOnly=false,avoid=null,raidLegacy=false){
   const all=classPool().filter(p=>owned.has(p.id)&&p.id!==boss.id);
   if(!all.length){if(tagClass==='B'&&!mixed&&!scoreOnly&&ownedSets.A.size)return withMixedOwned(()=>buildSeq(boss,force,true,preferSafe,false,avoid));const out=[];out.failed=tagClass==='B';out.mixed=mixed;out.scoreOnly=scoreOnly;return out;}
   const F = force && all.some(p=>p.id===force) ? force : null;
@@ -4753,6 +4792,34 @@ function buildSeq(boss,force,mixed=false,preferSafe=true,scoreOnly=false,avoid=n
     return out;
   }
 
+  
+
+  if(mode==='스페셜'&&tagClass==='A'&&!raidLegacy){
+    const target=modeHp(boss);
+    const assess=rows=>{
+      const deck=[];
+      for(const r of rows)if(!r.rand&&deck.filter(d=>d.id===r.c.id).length<owned.cnt(r.c.id))deck.push(r.c);
+      const team=specialRaidTeam(deck,rows);
+      return team&&{rows,team,actual:specialRaidEstimate(boss,[team],target)};
+    };
+    const finish=x=>{
+      const out=x.rows,a=x.actual;out.physical=x.team.deck;out.slots=x.team.slots;out.raid=a;
+      out.ko2=!!a.ko&&a.ko<=2;out.koMiss=!a.ko;out.tight=!!a.ko&&!specialRaidEstimate(boss,[x.team],target*KO_SAFE).ko;
+      out.risky=!a.ko&&a.attacks.reduce((v,n)=>v+n,0)<3;out.forced=F;return out;
+    };
+    const q=buildSeq(boss,force,mixed,preferSafe,scoreOnly,avoid,true);
+    let best=assess(q),bk=null;
+    if(best&&best.actual.ko)return finish(best);
+    const opts=all.flatMap(movesOf);
+    for(const a of opts)for(const b of opts)for(const c of opts){
+      if(!seqCan3(a.c,b.c,c.c)||clash(a,b,c)||(F&&![a,b,c].some(o=>o.c.id===F)))continue;
+      const x=assess([a.r,b.r,c.r]);if(!x)continue;
+      const v=x.actual,k=[+!!v.ko,v.ko?-v.ko:0,-v.remaining,v.alive];
+      if(!bk||hsCompare(k,bk)>0){bk=k;best=x;}
+    }
+    if(best)return finish(best);
+    q.koMiss=true;q.ko2=false;return q;
+  }
   
   
   const safe2=all.filter(c=>survivesN(c,boss,2));
@@ -6504,7 +6571,7 @@ function slotHTML(r,i,reuse,boss,spare,showTagNo=false){
         <span class="turn${spare?' sp':''}">${spare?'예비':(i+1)+'<i>턴</i>'}</span>
         ${no?`<b class="fl-no s${c.s}">${no}</b>`:''}
         ${reuse?'<span class="reuse">재사용</span>':''}
-        ${c.measured?`<span class="spd ${c.sp>boss.sp?'first':'late'}">${c.sp>boss.sp?'선공':'후공'}</span>`:''}</span>
+        ${c.measured?`<span class="spd ${mode==='스페셜'||c.sp>boss.sp?'first':'late'}">${mode==='스페셜'?'선공 찬스':c.sp>boss.sp?'선공':'후공'}</span>`:''}</span>
       <span class="who">
         <span class="n">${c.n}
           <span class="t" style="background:${RARITY[c.r].color};color:#180F38">${rlab(c.r)}</span>
@@ -6523,7 +6590,7 @@ function slotHTML(r,i,reuse,boss,spare,showTagNo=false){
       <span class="mult"><span class="k">주는</span><b class="${mc(r.mult)}">×${r.mult}</b></span>
       <span class="mult"><span class="k">받는</span><b class="${dc(r.d)}">×${r.d}</b>${r.d===0?'<span style="color:var(--ok)">무효</span>':''}</span>
       ${r.move?`<span class="mult t2"><span class="k">위력</span><b>${r.pw}</b></span>`:''}
-      ${c.measured?`<span class="mult t2"><span class="k">스피드</span><b>${c.sp}</b><span>${c.sp>boss.sp?'선공':'후공'}</span></span>`:''}
+      ${c.measured?`<span class="mult t2"><span class="k">스피드</span><b>${c.sp}</b><span>${mode==='스페셜'?'선공 찬스':c.sp>boss.sp?'선공':'후공'}</span></span>`:''}
       ${r.move?`<span class="mult wide t2"><span class="k">공격</span><span class="v"><b>${r.raw}<span style="opacity:.6">+${r.bonus}</span>=${r.atk}</b> <span style="opacity:.6">/ ${r.move.k==='물리'?'방어':'특수방어'} ${r.def}</span></span></span>`:''}
     </div></div>
   </div>`;
@@ -6550,8 +6617,9 @@ function renderHsBossPreset(boss,rot,note){
     const plan=p[1].map(x=>hsPresetRow(x,boss));if(plan.some(x=>!x))return null;
     const need=hsPackNeed(p[0]).map(([ci,n])=>MYPOOL[ci].n+' ×'+n).join(' · ');
     const slots=[];p[1].forEach(([ci],t)=>slots.push(p[0].findIndex((v,j)=>v===ci&&(t===0||j!==slots[t-1]))));
+    if(mode==='스페셜'){const team=specialRaidTeam(p[0].map(ci=>MYPOOL[ci]),plan);if(team)slots.splice(0,slots.length,...team.slots);}
     rot.appendChild(el('<div class="lane"><span class="lane-h">'+label+' <i>가져갈 태그 3장</i>'+(need?' · <b class="lane-need">'+need+' 필요</b>':'')+'</span><div class="lane-g">'+p[0].map((ci,j)=>laneCell(ci,slots.includes(j))).join('')+'</div></div>'));
-    plan.forEach((r,i)=>{const n=el(slotHTML(r,i,i===2&&plan[0].c.id===r.c.id,boss,false,true));n.dataset.plan=planLabel;rot.appendChild(n)});
+    plan.forEach((r,i)=>{const n=el(slotHTML(r,i,i===2&&slots[0]===slots[i],boss,false,true));n.dataset.plan=planLabel;rot.appendChild(n)});
     return plan;
   };
   const i=hsRec[mode]===2&&!s24?0:(hsRec[mode]||0);
@@ -6564,14 +6632,17 @@ function renderHsBossPreset(boss,rot,note){
       if(plan)rot.appendChild(el('<div class="total"><div class="tsum on"><span class="tl">'+(set[1]?set[1]+'턴 격파':'격파 미달')+'</span><b>'+Math.round(plan.reduce((a,r)=>a+(r.dmg||0),0))+'</b><span class="tl2">3턴 화력지수 합</span></div></div>'));
     }else{
       const a=pack(set[0],'1P · 3장',no+'세트 · 1P'),b=pack(set[1],'2P · 3장',no+'세트 · 2P');
-      if(a&&b)rot.appendChild(el('<div class="total"><div class="tsum on"><span class="tl">'+(set[2]?set[2]+'턴 격파':'격파 미달')+'</span><b>'+Math.round([...a,...b].reduce((v,r)=>v+(r.dmg||0),0))+'</b><span class="tl2">2인 6회 공격 화력지수 합</span></div></div>'));
+      const teams=a&&b&&[specialRaidTeam(set[0][0].map(ci=>MYPOOL[ci]),a),specialRaidTeam(set[1][0].map(ci=>MYPOOL[ci]),b)];
+      const sim=teams&&specialRaidEstimate(boss,teams);
+      if(sim)rot.appendChild(el('<div class="total"><div class="tsum on"><span class="tl">'+(sim.ko?sim.ko+'턴 격파 추정':sim.chanceCandidate?'추가 공격 후보 (미확정)':'격파 미달 추정')+'</span><b>'+Math.round(100-sim.remainingPct)+'%</b><span class="tl2">예상 HP 감소 · 생존 '+sim.alive+'/6장 · 선공 성공 가정</span></div></div>'));
     }
   });
   note.innerHTML=i===2
-    ?'6성 없는 <b>S24 가방 기준</b> · 보유 여부와 무관한 사전 계산 · 최대 룰렛·Z70·다이맥스 Lv5 · '+(mode==='다맥'?'서포트 ON':'서포트 없음 · 보스 HP ×2')+' · 대기 피해 60% 가정·실전 미검증.'+(mode==='스페셜'&&['2-6-가이오가','3-6-솔가레오'].includes(boss.id)?' 1턴 성급 예외 적용.':'')
+    ?'6성 없는 <b>S24 가방 기준</b> · 보유 여부와 무관한 사전 계산 · 최대 룰렛·Z70·다이맥스 Lv5 · '+(mode==='다맥'?'서포트 ON':'서포트 없음 · 보스 HP ×2')+(mode==='스페셜'?' · 대기 피해 없음 · 선공 찬스 성공 가정 · S24 재계산 완료.':' · 대기 피해 60% 가정·실전 미검증.')+(mode==='스페셜'&&s24.slice(0,2).some(p=>!['2','3'].includes(MYPOOL[p[1][0][0]].r))?' 1턴 성급 예외 적용.':'')
     :mode==='다맥'
       ?'보유 태그·지정 태그와 무관한 <b>전체 태그 기준 사전 계산</b> · 최대 룰렛·서포트 ON·다이맥스 Lv5.'
-      :'보스 실제 HP ×2를 함께 공격 · 최대 룰렛·Z70·서포트 없음.'+' 1턴 저에너지 약점 공격 · 대기 피해 60% 가정·실전 미검증. 낮은 룰렛에서는 격파에 미달할 수 있어요.';
+      :'보스 실제 HP ×2를 함께 공격 · 최대 룰렛·Z70·서포트 없음.'+' 1턴 저에너지 약점 공격 · 대기 피해 없음 · 선공 찬스 성공 가정 · 재최적화 전. HP 10%는 추가 공격 후보 지표.';
+  if(mode==='스페셜'&&boss.id===SPECIAL_RAID_OBS.boss)note.innerHTML+=' <b>실전 관찰:</b> 랄토스 6장, 룰렛 20/10/20, 보스 HP 75/47/10%, 활성 랄토스 HP 2% 생존, 다 같이 공격 찬스로 승리. 기존 피해식으로는 미재현.';
 }
 
 
@@ -6609,24 +6680,24 @@ function renderRotation(){
   const real=l=>l.filter(r=>!r.rand), sum=l=>Math.round(l.reduce((a,r)=>a+(r.dmg||0),0));
   const worst=l=>{const v=real(l).map(r=>r.d);return v.length?Math.max(...v):0};
   const holdOut=c=>{let n=0;while(n<9&&survivesN(c,boss,n+1))n++;return n};
-  const cell=(r,kind,plan)=>{
+  const cell=(r,kind,plan,j)=>{
     const art=r?tagArt(r.c):null, bg=r
       ?(art?'var(--art) center/cover':`linear-gradient(135deg,${COLOR[r.c.t[0]]}CC,rgba(12,7,34,.9))`)
       :'repeating-linear-gradient(135deg,rgba(74,47,156,.45) 0 7px,rgba(30,19,73,.45) 7px 14px)',
-      turns=r?plan.map((x,i)=>!x.rand&&x.c.id===r.c.id?i+1:0).filter(Boolean):[],
+      turns=r?plan.map((x,i)=>!x.rand&&(mode==='스페셜'&&plan.slots&&kind==='use'?plan.slots[i]===j:x.c.id===r.c.id)?i+1:0).filter(Boolean):[],
       tag=kind==='spare'?'<span class="lt sp">예비</span>':kind==='rand'?'<span class="lt rd">랜덤</span>':`<span class="lt">${turns.join('·')}턴</span>`;
     return `<div class="lane-c${kind==='use'?'':' dim'} ${r?artCls(r.c):''}"><span class="lane-f"><span class="lane-i" style="background:${bg}"></span></span><span class="lane-t"><span class="ln">${r?r.c.n:'—'}</span>${tag}</span></div>`;
   };
   const drawPlan=(plan,name,desc)=>{
-    const reuse=plan.length===3&&!plan[0].rand&&plan[0].c.id===plan[2].c.id,
-      uniq=[...new Map(plan.filter(r=>!r.rand).map(r=>[r.c.id,r])).values()], sp=spareOf(boss,plan),
+    const reuse=plan.length===3&&!plan[0].rand&&(mode==='스페셜'&&plan.slots?plan.slots[0]===plan.slots[2]:plan[0].c.id===plan[2].c.id),
+      uniq=mode==='스페셜'&&plan.physical?plan.physical.map(c=>plan.find(r=>r.c.id===c.id)):[...new Map(plan.filter(r=>!r.rand).map(r=>[r.c.id,r])).values()], sp=spareOf(boss,plan),
       spare=sp.rows, nRand=uniq.length?3-uniq.length-spare.length:0;
     if(name)rot.appendChild(el(`<p class="tab-note"><b>${name}</b> · ${desc}</p>`));
-    if(uniq.length&&mode!=='지역')rot.appendChild(el(`<div class="lane"><span class="lane-h">레인 배치 <i>기기 슬롯 3칸</i></span><div class="lane-g">${uniq.map(r=>cell(r,'use',plan)).join('')}${spare.map(r=>cell(r,'spare',plan)).join('')}${Array.from({length:nRand},()=>cell(null,'rand',plan)).join('')}</div>${(spare.length||nRand)?`<p class="sparen">쓰는 건 ${uniq.length}장이지만 슬롯이 3칸이라 예비까지 올려 둡니다. ${spare.length?(sp.slow?'<b style="color:var(--bad)">보스보다 빠른 태그가 없어 후공 예비입니다.</b>':'3턴까지 끌리면 에너지가 바닥이라 <b style="color:var(--ink)">선공</b>이 되는 것으로 골랐습니다.'):''} ${nRand?`<b style="color:var(--ink)">${nRand}칸</b>은 켠 태그가 모자라 기기가 랜덤으로 채웁니다.`:''}</p>`:''}</div>`));
+    if(uniq.length&&mode!=='지역')rot.appendChild(el(`<div class="lane"><span class="lane-h">레인 배치 <i>기기 슬롯 3칸</i></span><div class="lane-g">${uniq.map((r,j)=>cell(r,'use',plan,j)).join('')}${spare.map(r=>cell(r,'spare',plan)).join('')}${Array.from({length:nRand},()=>cell(null,'rand',plan)).join('')}</div>${(spare.length||nRand)?`<p class="sparen">쓰는 건 ${uniq.length}장이지만 슬롯이 3칸이라 예비까지 올려 둡니다. ${spare.length?(mode==='스페셜'?'대기 피해 없음 · 스피드 무관 선공 찬스.':sp.slow?'<b style="color:var(--bad)">보스보다 빠른 태그가 없어 후공 예비입니다.</b>':'3턴까지 끌리면 에너지가 바닥이라 <b style="color:var(--ink)">선공</b>이 되는 것으로 골랐습니다.'):''} ${nRand?`<b style="color:var(--ink)">${nRand}칸</b>은 켠 태그가 모자라 기기가 랜덤으로 채웁니다.`:''}</p>`:''}</div>`));
     plan.forEach((r,i)=>{const n=el(slotHTML(r,i,i===2&&reuse,boss));if(name)n.dataset.plan=name;rot.appendChild(n)});
     const field=[...uniq.map(r=>r.c),...spare.map(r=>r.c)], minHit=field.length?Math.min(...field.map(holdOut)):0,
       need=plan.ko2?2:3, t2=Math.round((plan[0]?plan[0].dmg:0)+(plan[1]?plan[1].dmg:0)), holdTxt=minHit>=9?'끄떡없음':minHit+'대까지';
-    rot.appendChild(el(`<div class="total"><div class="tsum on"><span class="tl">${plan.koMiss?'단독 격파 미달':plan.ko2?'2턴 격파':'3턴 격파'}</span><b>${plan.ko2?t2:sum(plan)}</b><span class="tl2">${plan.ko2?'1·2턴 피해 합':'3턴 피해 합'} · 최대 받는 ×${worst(plan)}${plan.tight&&!plan.scoreOnly?' · 15% 여유 없음':''}</span></div><div class="tsum"><span class="tl">필드 내구</span><b>${holdTxt}</b><span class="tl2">${plan.risky?'버티는 태그가 모자랍니다':`이번 계획에서 <b style="color:var(--ink)">${need}대</b>를 맞습니다`}</span></div></div>`));
+    rot.appendChild(el(`<div class="total"><div class="tsum on"><span class="tl">${mode==='스페셜'?(plan.koMiss?'내 몫 미달 추정':(plan.raid?.ko||3)+'턴 내 몫 충족 추정'):plan.koMiss?'단독 격파 미달':plan.ko2?'2턴 격파':'3턴 격파'}</span><b>${plan.raid?Math.round(plan.raid.damage.reduce((v,n)=>v+n,0)/KHP):plan.ko2?t2:sum(plan)}</b><span class="tl2">${plan.raid?'공격 추정 합':plan.ko2?'1·2턴 피해 합':'3턴 피해 합'} · 최대 받는 ×${worst(plan)}${plan.tight&&!plan.scoreOnly?' · 15% 여유 없음':''}</span></div><div class="tsum"><span class="tl">필드 내구</span><b>${holdTxt}</b><span class="tl2">${mode==='스페셜'?'활성 태그만 피격 · 대기 피해 없음':plan.risky?'버티는 태그가 모자랍니다':`이번 계획에서 <b style="color:var(--ink)">${need}대</b>를 맞습니다`}</span></div></div>`));
   };
   drawPlan(seq,tagClass==='B'?'추천 '+(hsRec[mode]===1?'B':'A'):null,seq.scoreOnly?'낮은 에너지·약점·룰렛을 우선합니다.':'15% 여유 피해를 우선합니다.');
 
@@ -6639,7 +6710,7 @@ function renderRotation(){
   const lead = nr
     ? `켠 태그로 채울 수 있는 만큼만 짰습니다.`
     : null;
-  const surv = seq.risky
+  const surv = mode==='스페셜'?'선공 찬스 성공 가정 · 활성 슬롯만 피격 · 서포트 없음. 파트너·추가 공격 별도.':seq.risky
     ? `<b style="color:var(--star)">보스 공격을 버티는 태그가 3장이 안 됩니다.</b> 도중에 쓰러질 수 있습니다.`
     : seq.ko2
       ? `<b style="color:var(--ok)">1·2턴에 끝나는 조합입니다.</b> 3턴 태그는 빗나갔을 때를 위한 예비이고,
@@ -10199,7 +10270,7 @@ const hsKoTurn=(dmgs,boss,safe=true)=>{ let s=0; for(let i=0;i<dmgs.length;i++){
 
 
 const HS_SUP=10;
-const hsSup=()=>chance.sup?HS_SUP:0;
+const hsSup=()=>mode==='스페셜'?0:chance.sup?HS_SUP:0;
 const hsSimBonus=r=>r.m.tagx==='Z기술'?r.bonus:(q=>q.known?q.max:r.bonus)(hsRouletteOf(r.m,!!r.mega))+hsSup();
 function hsLocalSim(sel,cols,foeOf,boss,safe=true,scoreFirst=false){
   const bi=cols.indexOf('B'), F=cols.map(at=>foeOf(at)||boss), sb=[0,1,2].filter(i=>i!==bi); let W=null;
