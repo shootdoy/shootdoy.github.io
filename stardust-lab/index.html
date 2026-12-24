@@ -5313,7 +5313,7 @@ const chip=(c,o={})=>{
   const bg = art
     ? `linear-gradient(to right,rgba(8,5,22,.90) 0%,rgba(8,5,22,.58) 46%,rgba(8,5,22,.18) 100%),var(--art) center/cover`
     : `linear-gradient(120deg,${c1}AA,${c2}77)`;
-  return `<button class="ctag ${artCls(c)}" style="--c:${RARITY[c.r].color};background:${bg}"
+  return `<button class="ctag ${artCls(c)}" style="--c:${(c.r==='L'?'#BD8CFF':RARITY[c.r].color)};background:${bg}"
     ${o.pressed==null?'':`aria-pressed="${o.pressed}"`} data-id="${c.id}">
     ${no?`<b class="fl-no s${c.s}">${no}</b>`:''}
     <span class="b23w">${
@@ -5323,7 +5323,7 @@ const chip=(c,o={})=>{
       +(tagClass==='B'&&BESTS24.has(c.id)?`<span class="b23">S24${BESTS24.cnt(c.id)>1?' ×2':''}</span>`:'')
       +(o.qty>1?`<span class="b23">보유 ×${o.qty}</span>`:'')}</span>
     <span class="cn">${c.n}</span>
-    <span class="cm"><span class="cr">★${c.r}</span>${c.t.map(x=>
+    <span class="cm"><span class="cr">${c.r==='L'?'레거시':'★'+c.r}</span>${c.t.map(x=>
       `<i class="ci ${TK[x]}" title="${x}"></i>`).join('')}
       ${c.g?`<i class="ci ${GK[c.g]}" title="${c.g}"></i>`:''}
     </span></button>`;
@@ -7206,11 +7206,11 @@ function renderRoster(){
   });
   if(rosterSet==='3'){
     const rows=dexList('3','L'), key=it=>dexKey('3','L',it.no,it.n);
-    const d=el(`<details open id="grpL"><summary>레거시태그 <span class="ct">${rows.filter(it=>battleLegacy.has(key(it))).length} / ${rows.length}</span></summary><div class="dexg"></div></details>`);
+    const d=el(`<details open id="grpL"><summary><span class="band" style="background:#BD8CFF"></span>레거시태그 <span class="ct">${rows.filter(it=>battleLegacy.has(key(it))).length} / ${rows.length}</span></summary><div class="pool"></div></details>`);
     rows.forEach(it=>{
-      const k=key(it), n=dexTile({r:'L'},it,'#BD8CFF',0,battleLegacy.has(k));
+      const k=key(it), n=el(chip({...it.card,s:'3',r:'L',n:it.n,id:k},{pressed:battleLegacy.has(k)}));
       n.onclick=()=>{if(dexCalcBusy)return; battleLegacy.has(k)?battleLegacy.delete(k):battleLegacy.setCnt(k,1);save();renderRoster()};
-      d.querySelector('.dexg').appendChild(n);
+      d.querySelector('.pool').appendChild(n);
     });
     host.appendChild(d);
   }
@@ -7228,11 +7228,11 @@ function renderRoster(){
 
 const RKLAB={'6':'★6','5':'★5','4':'★4','3':'★3','2':'★2','L':'레거시','R':'레귤러','S':'스페셜'};
 function dexTile(x,it,col,cn,pressed){
-  return el(`<button class="dx${x.r==='L'?' legacy '+artCls({s:rosterSet,r:x.r,n:it.n}):''}" style="--c:${col};--sc:${it.no?SETC[rosterSet]:col}" aria-pressed="${pressed}">
+  return el(`<button class="dx" style="--c:${col};--sc:${it.no?SETC[rosterSet]:col}" aria-pressed="${pressed}">
       <span class="hd"><span class="no${it.no?'':' un'}">${it.no??'–'}</span>
         ${cn>1?`<span class="rk" style="background:var(--sc)">x${cn}</span>`:''}
         <span class="rk">${RKLAB[x.r]}</span></span>
-      ${x.r==='L'?'<span class="dxart"></span>':''}<span class="dn">${it.n}</span>
+      <span class="dn">${it.n}</span>
       <span class="dt">${it.t.map(t=>`<i class="ci ${TK[t]}" title="${t}"></i>`).join('')}
         ${it.card&&it.card.g?`<span class="sep"></span><i class="gi ${GK[it.card.g]}" title="${it.card.g}"></i>`:''}
       </span></button>`);
