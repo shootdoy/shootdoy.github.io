@@ -8,7 +8,7 @@
 <meta name="description" content="포켓몬 태그스타 스타더스트 1탄·2탄 ★6·★5 보스 공략. 보유 태그로 3턴 로테이션과 서포트 티켓을 추천합니다.">
 <meta name="theme-color" content="#120B2E">
 <meta name="color-scheme" content="dark">
-<meta name="version" content="3.124.25">
+<meta name="version" content="3.124.26">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 
@@ -42,11 +42,11 @@
 
 
 <link rel="manifest" href="manifest.json">
-<link rel="preload" as="font" type="font/woff2" href="asset/blackhansans.woff2?v=53f5447dc62b" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="asset/blackhansans.woff2?v=db94b25ae7a6" crossorigin>
 <style>
 
-@font-face{font-family:'Black Han Sans';font-style:normal;font-weight:400;font-display:swap;src:url(asset/blackhansans.woff2?v=53f5447dc62b) format('woff2')}
-@font-face{font-family:'Black Han Sans';font-style:normal;font-weight:400;font-display:swap;src:url(asset/blackhansans-3.woff2?v=53f5447dc62b) format('woff2');unicode-range:U+AC80,U+ACA8,U+AD74,U+AF2C,U+AF41,U+AFCD,U+B2AA,U+B2CC,U+B378,U+B3D4,U+B518,U+B610,U+B77D,U+B7ED,U+B871,U+B9C1,U+BA38,U+BC40,U+C0F9,U+C11D,U+C194,U+C2A8,U+C3D8,U+C5C4,U+C62C,U+C9F1,U+CC98,U+CE60,U+D038,U+D0D5,U+D138,U+D6D4}
+@font-face{font-family:'Black Han Sans';font-style:normal;font-weight:400;font-display:swap;src:url(asset/blackhansans.woff2?v=db94b25ae7a6) format('woff2')}
+@font-face{font-family:'Black Han Sans';font-style:normal;font-weight:400;font-display:swap;src:url(asset/blackhansans-3.woff2?v=db94b25ae7a6) format('woff2');unicode-range:U+AC80,U+ACA8,U+AD74,U+AF2C,U+AF41,U+AFCD,U+B2AA,U+B2CC,U+B378,U+B3D4,U+B518,U+B610,U+B77D,U+B7ED,U+B871,U+B9C1,U+BA38,U+BC40,U+C0F9,U+C11D,U+C194,U+C2A8,U+C3D8,U+C5C4,U+C62C,U+C9F1,U+CC98,U+CE60,U+D038,U+D0D5,U+D138,U+D6D4}
 </style>
 <style>
 
@@ -341,7 +341,7 @@ body{padding-top:env(safe-area-inset-top,0px)}
 
 
 .dock::after{content:'';position:absolute;left:0;right:0;bottom:var(--dkgap);height:44px;pointer-events:none;
-  background:url(asset/grass.svg?v=53f5447dc62b) repeat-x bottom/160px 44px}
+  background:url(asset/grass.svg?v=db94b25ae7a6) repeat-x bottom/160px 44px}
 
 
 
@@ -576,6 +576,8 @@ section:first-child{margin-top:0}
 .setsw button{flex:1;min-height:var(--tap);padding:9px 8px;border-radius:var(--r-sm);border:1px solid var(--rim);background:transparent;
   color:var(--ink-dim);font-family:var(--body);font-weight:700;font-size:12.5px;cursor:pointer;transition:.14s}
 .setsw button[aria-pressed="true"]{background:var(--cyan);color:#0C0722;border-color:var(--cyan)}
+#srL{color:#BD8CFF;border-color:#BD8CFF}
+#srL[aria-pressed="true"]{background:#BD8CFF;color:#0C0722}
 .setsw button:focus-visible{outline:2.5px solid var(--star);outline-offset:2px}
 
 
@@ -1604,6 +1606,7 @@ transition:.12s;pointer-events:none}
 .dx[aria-pressed="false"] .no,
 .dx[aria-pressed="false"] .rk{filter:grayscale(1);opacity:.45}
 .dx[aria-pressed="false"] .dn{opacity:.5;font-weight:600}
+.dx.legacy .rk{filter:none;opacity:1}.dxart{aspect-ratio:16/9;background:var(--art) center/cover;border-radius:var(--r-xs);border:1px solid #BD8CFF}
 .dx:focus-visible{outline:2.5px solid var(--cyan);outline-offset:2px}
 .dx .no{min-width:19px;padding:1px 4px;border-radius:var(--r-xs);
 background:var(--sc);color:#0C0722;font-size:9.5px;font-weight:800;text-align:center;letter-spacing:-.2px}
@@ -2017,7 +2020,7 @@ font-family:var(--mono);font-size:11.5px;color:var(--ink-dim)}
 
 
   <div class="hero">
-    <div class="brand" id="brand" role="button" tabindex="0" title="사용법 다시 보기"><img src="asset/logo.webp?v=53f5447dc62b" alt="스타더스트 랩" width="400" height="144"></div>
+    <div class="brand" id="brand" role="button" tabindex="0" title="사용법 다시 보기"><img src="asset/logo.webp?v=db94b25ae7a6" alt="스타더스트 랩" width="400" height="144"></div>
     
   </div>
   <div class="sub" id="guide">
@@ -2108,6 +2111,7 @@ font-family:var(--mono);font-size:11.5px;color:var(--ink-dim)}
       <button id="sr6" aria-pressed="true">★6</button>
       <button id="sr5" aria-pressed="false">★5</button>
       <button id="srR" aria-pressed="false">레귤러</button>
+      <button id="srL" aria-pressed="false" hidden>레거시</button>
     </div>
     <div class="boss-grid" id="bossGrid"></div>
     
@@ -3829,7 +3833,8 @@ const TAGART=[
   "3-4-대짱이","3-2-마그비","3-3-마그마","3-4-마그마번","3-2-또가스","3-4-가라르 또도가스","3-2-메탕","3-3-메탕구","3-4-메타그로스",
   "3-2-꼬링크","3-3-럭시오","3-4-렌트라","3-2-두루지벌레","3-3-레돔벌레","3-4-이올브","3-2-모래뱀","3-4-사다이사","3-2-탄동","3-3-탄차곤",
   "3-4-석탄산","3-3-머드나기","3-4-만마드","3-2-메롱꿍","3-3-쏘겨모","3-4-오롱털","3-4-폭거북스","3-2-훔처우","3-4-폭슬라이","3-2-해골몽",
-  "3-3-미라몽","3-4-야느와르몽","3-2-터검니","3-3-액슨도","3-4-액스라이즈"
+  "3-3-미라몽","3-4-야느와르몽","3-2-터검니","3-3-액슨도","3-4-액스라이즈",
+  "3-L-메가이상해꽃","3-L-메가리자몽X","3-L-메가거북왕"
 ];
 
 
@@ -3843,14 +3848,14 @@ const ASSETS=['blackhansans.woff2','blackhansans-3.woff2','logo.webp','grass.svg
 
 
 
-const MEDIAV='53f5447dc62b';
+const MEDIAV='db94b25ae7a6';
 const TAGSET=new Set(TAGART);
 
 
 const tagArt=b=>TAGSET.has(b.s+'-'+b.r+'-'+b.n)?b.s+'-'+b.r+'-'+b.n:null;
 
-const VERSION='3.124.25';
-const BUILT='2026-12-19';
+const VERSION='3.124.26';
+const BUILT='2026-12-24';
 
 
 
@@ -3861,7 +3866,7 @@ const BUILT='2026-12-19';
 
 
 
-const WHATSNEW='땅 타입 메가한카리아스 서포트 티켓을 추가했어요.';
+const WHATSNEW='3탄 수집태그에 레거시 3종을 추가했어요.';
 
 
 
@@ -3985,6 +3990,9 @@ const DEXLOW={
  '3-2':'나무지기,풀/아차모,불꽃/물짱이,물/마그비,불꽃/또가스,독/메탕,강철·에스퍼/꼬링크,전기/두루지벌레,벌레/모래뱀,땅/탄동,바위/메롱꿍,악·페어리/훔처우,악/해골몽,고스트/터검니,드래곤',
 };
 const DEXRANK=['6','5','4','3','2'];
+
+const DEXCOLRANK=[...DEXRANK,'L'];
+const DEXLEGACY=['이상해꽃','리자몽','거북왕'];
 const SETC={'1':'#FF5C86','2':'#5BB8FF','3':'#FF9A38'};   
 
 
@@ -3997,6 +4005,10 @@ const DEXORD={
 const dexTypes=(s,r,n)=>{ const row=(DEXLOW[s+'-'+r]||'').split('/')
   .map(x=>x.split(',')).find(x=>x[0]===n); return row?row[1].split('·'):[]; };
 const dexList=(s,r)=>{
+  if(r==='L') return s==='3'?DEXLEGACY.map(n=>{
+    const card=POOL.find(p=>p.s==='1'&&p.r==='6'&&p.n===n);
+    return {no:null,n:'메가'+n+(n==='리자몽'?'X':''),t:card.t,card};
+  }):[];
   const out=[], seen=new Set();
   (DEXORD[s]||[]).forEach((slot,i)=>{ if(!slot) return;
     const [n,rr]=slot.split('|'); if(rr!==r) return;
@@ -4017,7 +4029,7 @@ const dexKey=(s,r,no,n)=> no ? s+'-'+r+'-'+no : s+'-'+r+'-@'+n;
 
 const dexValidKeys=()=>{
   const S=new Set();
-  ['1','2','3'].forEach(st=>DEXRANK.forEach(r=>dexList(st,r)
+  ['1','2','3'].forEach(st=>DEXCOLRANK.forEach(r=>dexList(st,r)
     .forEach(it=>S.add(dexKey(st,r,it.no,it.n)))));
   POOL.filter(p=>p.s==='공통'&&(p.r==='R'||p.r==='S'))
     .forEach(c=>S.add('공통-'+c.r+'-@'+c.n));
@@ -5284,7 +5296,7 @@ function verdictTag(p,isB,f){
 }
 
 
-const rlab=r=> r==='R'?'레귤러' : r==='S'?'스페셜' : '★'+r;
+const rlab=r=> r==='R'?'레귤러' : r==='S'?'스페셜' : r==='L'?'레거시' : '★'+r;
 const mc=v=>v>=2?'good':v===1?'mid':'bad';
 const dc=v=>v<1?'good':v>1?'bad':'mid';
 const tp=x=>`<span class="t"><i class="ti ${TK[x]}"></i><span>${x}</span></span>`;
@@ -5976,8 +5988,9 @@ function renderFoes(){
 
   const foeCell=(at)=>{
     const isB=at==='B', f=foeOf(at);
-    if(isB) return `<div class="fl-cell foe mid set${rowP?' pf':''} ${artCls(boss)}">`
-      +`<span class="fl-role">보스</span>${art(boss)}${foeInfo(boss)}</div>`;
+    if(isB){ const show=bossRank==='L'?(legacyBosses().find(b=>b.id===bossId)||boss):boss;
+      return `<div class="fl-cell foe mid set${rowP?' pf':''} ${artCls(show)}">`
+      +`<span class="fl-role">보스</span>${art(show)}${foeInfo(show)}</div>`; }
     return `<div class="fl-cell foe${f?' set':' empty'}${rowP?' pf':''} ${f?artCls(f):''}" data-at="${at}" role="button" tabindex="0"`
       +`${f?'':' aria-label="서브 '+(at===0?1:2)+' 선택"'}>`
       +`<span class="fl-role">서브 ${at===0?1:2}</span>${art(f,true)}`
@@ -6301,6 +6314,9 @@ function renderTB(tpn){
     (tbUdecks[t.id]=tbUdecks[t.id]||[])[k]=s.map(r=>r&&r.c.id); try{ localStorage.setItem(TBKEY,JSON.stringify(tbUdecks)); }catch(e){}
     tbPick='u'+k; for(let x=0;x<3;x++) delete myPin['j'+x]; renderAll(); });
 }
+
+const legacyAllowed=()=>foeSets['3']&&cabinetMode==='일반'&&mode==='지역'&&view!=='train';
+const legacyBosses=()=>dexList('3','L').map(it=>({...it.card,s:'3',r:'L',n:it.n,code:''}));
 function renderBosses(){
   
 
@@ -6325,8 +6341,11 @@ function renderBosses(){
 
   const trainView = view==='train';
   const spc = mode==='스페셜' && !trainView;
-  if(spc && bossRank!=='6') bossRank='6';
-  const isR = bossRank==='R';
+  const legacyOpen=legacyAllowed(), leavingLegacy=bossRank==='L'&&!legacyOpen;
+  document.getElementById('srL').hidden=!legacyOpen;
+  if(leavingLegacy || (spc && bossRank!=='6')) bossRank='6';
+  const isL=bossRank==='L', isR = bossRank==='R';
+  if(isL) setView='3';
   
 
 
@@ -6339,7 +6358,7 @@ function renderBosses(){
 
 
   const dmax = mode==='다맥' && !trainView;
-  const sw=document.getElementById('bossSetSw'); if(sw) sw.hidden = dmax || isR || onSets.length<2;
+  const sw=document.getElementById('bossSetSw'); if(sw) sw.hidden = dmax || isR || isL || onSets.length<2;
   ['1','2','3'].forEach(s=>{ document.getElementById('sw'+s).hidden = !foeSets[s]; });
   const rw=document.getElementById('bossRankSw'); if(rw) rw.hidden = dmax || spc;
   
@@ -6352,11 +6371,11 @@ function renderBosses(){
   const g=document.getElementById('bossGrid');g.innerHTML='';
   const list = dmax
     ? BOSSES.filter(b=> b.g==='다이맥스' && b.r!=='R' && foeSets[b.s])
-    : BOSSES.filter(b=>isR ? b.r==='R' : (b.s===setView&&b.r===bossRank));
+    : isL ? legacyBosses() : BOSSES.filter(b=>isR ? b.r==='R' : (b.s===setView&&b.r===bossRank));
   
 
 
-  if((dmax||spc) && list.length && !list.some(b=>b.id===bossId)){
+  if((dmax||spc||isL||leavingLegacy) && list.length && !list.some(b=>b.id===bossId)){
     const f=list[0]; bossRank=f.r; if(f.s!=='공통') setView=f.s; setBoss(f.id);
   }
   
@@ -6406,11 +6425,12 @@ function renderBosses(){
   const cn={지역:'트레이너와 4vs3 배틀을 진행합니다.',스페셜:'스타 트레이너들과 6vs6 배틀을 진행합니다.'};
   cn.다맥=cn.지역;
   if(mn) mn.innerHTML=special&&cn[mode]||MODES[mode].note;
-  ['6','5','R'].forEach(r=>document.getElementById('sr'+r).setAttribute('aria-pressed',bossRank===r));
+  ['6','5','R','L'].forEach(r=>document.getElementById('sr'+r).setAttribute('aria-pressed',bossRank===r));
   const lab = isR ? '레귤러' : `${setView}탄 ★${bossRank}`;
   const hint = dmax
     ? `다이맥스 기술이 있는 ★6·★5 ${list.length}마리`
     : spc ? `${setView}탄 ★6 ${list.length}마리 · 이 모드는 ★6 만 나옵니다`
+    : isL ? `3탄 레거시 · ${list.length}마리`
     : list.length ? `${lab} · ${list[0].code} ~ ${list[list.length-1].code}`
                   : `${lab} 데이터 없음`;
   ['bossHint','trBossHint'].forEach(id=>{
@@ -7198,23 +7218,24 @@ function renderDex(){
   host.innerHTML='';
   
   const rows=[];
-  DEXRANK.forEach(r=>dexList(rosterSet,r).forEach(it=>rows.push({r,it})));
+  DEXCOLRANK.forEach(r=>dexList(rosterSet,r).forEach(it=>rows.push({r,it})));
   rows.sort((a,b)=>(a.it.no??999)-(b.it.no??999));
   ['R','S'].forEach(rk=>POOL.filter(p=>p.s==='공통'&&p.r===rk)
     .forEach(c=>rows.push({r:rk,it:{no:null,n:c.n,t:c.t,card:c},common:true})));
 
   const keyOf=x=>x.common ? '공통-'+x.r+'-@'+x.it.n : dexKey(rosterSet,x.r,x.it.no,x.it.n);
   const isOn =x=>dex.has(keyOf(x));
-  const RKLAB={'6':'★6','5':'★5','4':'★4','3':'★3','2':'★2','R':'레귤러','S':'스페셜'};
+  const RKLAB={'6':'★6','5':'★5','4':'★4','3':'★3','2':'★2','L':'레거시','R':'레귤러','S':'스페셜'};
+  const dxColor=r=>r==='L'?'#BD8CFF':RARITY[r].color;
 
   const g=el('<div class="dexg"></div>');
   rows.forEach(x=>{
-    const col=RARITY[x.r].color, it=x.it, cn=dex.cnt(keyOf(x));
-    const n=el(`<button class="dx" style="--c:${col};--sc:${it.no?SETC[rosterSet]:col}" aria-pressed="${isOn(x)}">
+    const col=dxColor(x.r), it=x.it, cn=dex.cnt(keyOf(x));
+    const n=el(`<button class="dx${x.r==='L'?' legacy '+artCls({s:rosterSet,r:x.r,n:it.n}):''}" style="--c:${col};--sc:${it.no?SETC[rosterSet]:col}" aria-pressed="${isOn(x)}">
       <span class="hd"><span class="no${it.no?'':' un'}">${it.no??'–'}</span>
         ${cn>1?`<span class="rk" style="background:var(--sc)">x${cn}</span>`:''}
         <span class="rk">${RKLAB[x.r]}</span></span>
-      <span class="dn">${it.n}</span>
+      ${x.r==='L'?'<span class="dxart"></span>':''}<span class="dn">${it.n}</span>
       <span class="dt">${it.t.map(t=>`<i class="ci ${TK[t]}" title="${t}"></i>`).join('')}
         ${it.card&&it.card.g?`<span class="sep"></span><i class="gi ${GK[it.card.g]}" title="${it.card.g}"></i>`:''}
       </span></button>`);
@@ -7235,7 +7256,7 @@ function renderDex(){
   if(pg){
     
 
-    const ORD=[...DEXRANK,'R','S'];
+    const ORD=[...DEXCOLRANK,'R','S'];
     const cnt={};
     rows.forEach(x=>{ if(!cnt[x.r]) cnt[x.r]={on:0,all:0};
       cnt[x.r].all++; if(isOn(x)) cnt[x.r].on++; });
@@ -7243,7 +7264,7 @@ function renderDex(){
       const c=cnt[r], p=Math.round(c.on/c.all*100);
       
       return `<span class="dxp${c.on===c.all?' full':''}" role="listitem"`
-        +` style="--c:${RARITY[r].color};--p:${p}%">`
+        +` style="--c:${dxColor(r)};--p:${p}%">`
         +`<b>${RKLAB[r]}</b><i>${c.on}/${c.all}</i></span>`;
     }).join('');
   }
@@ -7315,7 +7336,7 @@ function setView2(v){
 
 
 
-  renderBosses();
+  if(v==='train'&&bossRank==='L') renderAll(); else renderBosses();
   
 
 
@@ -10422,7 +10443,7 @@ function renderAll(){
 }
 
 const pickBoss=()=>{                       
-  const f=bossRank==='R' ? BOSSES.find(b=>b.r==='R')
+  const f=bossRank==='L' ? legacyBosses()[0] : bossRank==='R' ? BOSSES.find(b=>b.r==='R')
                          : BOSSES.find(b=>b.s===setView&&b.r===bossRank);
   if(f) setBoss(f.id);                     
   save(); renderAll();
@@ -10433,6 +10454,7 @@ document.getElementById('sw3').addEventListener('click',()=>{setView='3'; pickBo
 document.getElementById('sr6').addEventListener('click',()=>{bossRank='6'; pickBoss()});
 document.getElementById('sr5').addEventListener('click',()=>{bossRank='5'; pickBoss()});
 document.getElementById('srR').addEventListener('click',()=>{bossRank='R'; pickBoss()});
+document.getElementById('srL').addEventListener('click',()=>{if(legacyAllowed()){setView='3';bossRank='L';pickBoss()}});
 document.getElementById('dexFromOwn').addEventListener('click',()=>{
   
   ['1','2','3'].forEach(s=>DEXRANK.forEach(r=>dexList(s,r).forEach(it=>{
