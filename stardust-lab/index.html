@@ -4140,6 +4140,7 @@ const camHitsOf=v=>{ v=Math.round(Number(v)); return (v>=CAM_HITS_MIN && v<=CAM_
 let camHits=CAM_HITS_DEF;
 const foeOn=c=> c.s==='공통' || foeSets[c.s]!==false;
 let colTab='battle';           
+let battleLegacy=new Bag(); 
 let dex=new Bag();             
 let dexBest=null;              
 
@@ -4225,6 +4226,7 @@ async function load(){
     camOn=!(saved&&saved.camOff);   
     camHits=camHitsOf(saved&&saved.camHits);   
     if(saved&&Array.isArray(saved.dex)) dex=toBag(saved.dex);
+    if(saved&&Array.isArray(saved.battleLegacy)) battleLegacy=toBag(saved.battleLegacy);
     backend='claude';
     if(loadOwned(saved,arr)) loaded=true;
     seedSandbox();
@@ -4256,6 +4258,7 @@ async function load(){
       camOn=!(saved&&saved.camOff);   
     camHits=camHitsOf(saved&&saved.camHits);   
       if(saved&&Array.isArray(saved.dex)) dex=toBag(saved.dex);
+    if(saved&&Array.isArray(saved.battleLegacy)) battleLegacy=toBag(saved.battleLegacy);
         if(loadOwned(saved,arr)) loaded=true; }
   }catch(e){ backend='memory' }
   seedSandbox(); cabinetLock();
@@ -4277,7 +4280,7 @@ function saveFail(where,e){
   backend='memory'; renderBackend();
   try{ console.error('[스타더스트] 저장 실패:',where,e) }catch(_){}
 }
-const savePayload=()=>JSON.stringify({classModel:'power-score',ownedA:bagArr(ownedSets.A),ownedB:bagArr(ownedSets.B),chance,guideHidden,detail,bossRank,dmaxLv,megaTier,mode,foes,foeSets,cabinetMode,eventTrainerId,tagClass,dex:bagArr(dex),gver,picks,camOff:!camOn,camHits});
+const savePayload=()=>JSON.stringify({battleLegacy:bagArr(battleLegacy),classModel:'power-score',ownedA:bagArr(ownedSets.A),ownedB:bagArr(ownedSets.B),chance,guideHidden,detail,bossRank,dmaxLv,megaTier,mode,foes,foeSets,cabinetMode,eventTrainerId,tagClass,dex:bagArr(dex),gver,picks,camOff:!camOn,camHits});
 async function saveWrite(){
   let p;
   try{ p=savePayload() }catch(e){ saveFail('값 만들기',e); return }
@@ -7201,6 +7204,16 @@ function renderRoster(){
       list.forEach(c=>btn.dataset.b==='on'?owned.setCnt(c.id,Math.max(1,owned.cnt(c.id))):owned.delete(c.id));save();renderAll()}));
     host.appendChild(d);
   });
+  if(rosterSet==='3'){
+    const rows=dexList('3','L'), key=it=>dexKey('3','L',it.no,it.n);
+    const d=el(`<details open id="grpL"><summary>레거시태그 <span class="ct">${rows.filter(it=>battleLegacy.has(key(it))).length} / ${rows.length}</span></summary><div class="dexg"></div></details>`);
+    rows.forEach(it=>{
+      const k=key(it), n=dexTile({r:'L'},it,'#BD8CFF',0,battleLegacy.has(k));
+      n.onclick=()=>{if(dexCalcBusy)return; battleLegacy.has(k)?battleLegacy.delete(k):battleLegacy.setCnt(k,1);save();renderRoster()};
+      d.querySelector('.dexg').appendChild(n);
+    });
+    host.appendChild(d);
+  }
   document.getElementById('rs1').setAttribute('aria-pressed',rosterSet==='1');
   document.getElementById('rs2').setAttribute('aria-pressed',rosterSet==='2');
   document.getElementById('rs3').setAttribute('aria-pressed',rosterSet==='3');
@@ -7213,6 +7226,17 @@ function renderRoster(){
 
 
 
+const RKLAB={'6':'★6','5':'★5','4':'★4','3':'★3','2':'★2','L':'레거시','R':'레귤러','S':'스페셜'};
+function dexTile(x,it,col,cn,pressed){
+  return el(`<button class="dx${x.r==='L'?' legacy '+artCls({s:rosterSet,r:x.r,n:it.n}):''}" style="--c:${col};--sc:${it.no?SETC[rosterSet]:col}" aria-pressed="${pressed}">
+      <span class="hd"><span class="no${it.no?'':' un'}">${it.no??'–'}</span>
+        ${cn>1?`<span class="rk" style="background:var(--sc)">x${cn}</span>`:''}
+        <span class="rk">${RKLAB[x.r]}</span></span>
+      ${x.r==='L'?'<span class="dxart"></span>':''}<span class="dn">${it.n}</span>
+      <span class="dt">${it.t.map(t=>`<i class="ci ${TK[t]}" title="${t}"></i>`).join('')}
+        ${it.card&&it.card.g?`<span class="sep"></span><i class="gi ${GK[it.card.g]}" title="${it.card.g}"></i>`:''}
+      </span></button>`);
+}
 function renderDex(){
   const host=document.getElementById('dexHost'); if(!host)return;
   host.innerHTML='';
@@ -7225,20 +7249,12 @@ function renderDex(){
 
   const keyOf=x=>x.common ? '공통-'+x.r+'-@'+x.it.n : dexKey(rosterSet,x.r,x.it.no,x.it.n);
   const isOn =x=>dex.has(keyOf(x));
-  const RKLAB={'6':'★6','5':'★5','4':'★4','3':'★3','2':'★2','L':'레거시','R':'레귤러','S':'스페셜'};
   const dxColor=r=>r==='L'?'#BD8CFF':RARITY[r].color;
 
   const g=el('<div class="dexg"></div>');
   rows.forEach(x=>{
     const col=dxColor(x.r), it=x.it, cn=dex.cnt(keyOf(x));
-    const n=el(`<button class="dx${x.r==='L'?' legacy '+artCls({s:rosterSet,r:x.r,n:it.n}):''}" style="--c:${col};--sc:${it.no?SETC[rosterSet]:col}" aria-pressed="${isOn(x)}">
-      <span class="hd"><span class="no${it.no?'':' un'}">${it.no??'–'}</span>
-        ${cn>1?`<span class="rk" style="background:var(--sc)">x${cn}</span>`:''}
-        <span class="rk">${RKLAB[x.r]}</span></span>
-      ${x.r==='L'?'<span class="dxart"></span>':''}<span class="dn">${it.n}</span>
-      <span class="dt">${it.t.map(t=>`<i class="ci ${TK[t]}" title="${t}"></i>`).join('')}
-        ${it.card&&it.card.g?`<span class="sep"></span><i class="gi ${GK[it.card.g]}" title="${it.card.g}"></i>`:''}
-      </span></button>`);
+    const n=dexTile(x,it,col,cn,isOn(x));
     n.addEventListener('click',()=>{const k=keyOf(x);
       dex.has(k)?dex.delete(k):dex.setCnt(k,1);
       save(); renderDex()});
