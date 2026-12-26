@@ -8,7 +8,7 @@
 <meta name="description" content="포켓몬 태그스타 스타더스트 1탄·2탄 ★6·★5 보스 공략. 보유 태그로 3턴 로테이션과 서포트 티켓을 추천합니다.">
 <meta name="theme-color" content="#120B2E">
 <meta name="color-scheme" content="dark">
-<meta name="version" content="3.124.27">
+<meta name="version" content="3.124.28">
 <meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 
@@ -3857,7 +3857,7 @@ const TAGSET=new Set(TAGART);
 
 const tagArt=b=>TAGSET.has(b.s+'-'+b.r+'-'+b.n)?b.s+'-'+b.r+'-'+b.n:null;
 
-const VERSION='3.124.27';
+const VERSION='3.124.28';
 const BUILT='2026-12-26';
 
 
@@ -3869,7 +3869,7 @@ const BUILT='2026-12-26';
 
 
 
-const WHATSNEW='스페셜 태그에 은색 뮤를 추가했어요.';
+const WHATSNEW='지역배틀 B45 추천에서 아군 기절 위험을 줄였어요.';
 
 
 
@@ -5562,7 +5562,8 @@ function assignPlans(cols, foeOf, boss, force, pins,mixed=false,scoreOnly=false,
           const v=hsLocalSim(s,cols,foeOf,boss);
           if(v[0]||(!weakFirst&&v[2]!==-3))continue;
           
-          const k=weakFirst?[v[3],v[5],v[9],v[10],v[2]]:[v[3],-s.filter((r,j)=>r.c.e<F[j].e).length,a.c.e+b.c.e+c.c.e];
+          
+          const k=weakFirst?[v[3],-v.attacks,v.faints,v[5],v[9],v[10],v[2]]:[v[3],-v.attacks,v.faints,-s.filter((r,j)=>r.c.e<F[j].e).length,a.c.e+b.c.e+c.c.e];
           if(!key||hsCompare(k,key)<0){best=s;key=k;}
         }
       }
@@ -10313,11 +10314,12 @@ const hsKoTurn=(dmgs,boss,safe=true)=>{ let s=0; for(let i=0;i<dmgs.length;i++){
 
 
 
+
 const HS_SUP=10;
 const hsSup=()=>mode==='스페셜'?0:chance.sup?HS_SUP:0;
 const hsSimBonus=r=>r.m.tagx==='Z기술'?r.bonus:(q=>q.known?q.max:r.bonus)(hsRouletteOf(r.m,!!r.mega))+hsSup();
 function hsLocalSim(sel,cols,foeOf,boss,safe=true,scoreFirst=false){
-  const bi=cols.indexOf('B'), F=cols.map(at=>foeOf(at)||boss), sb=[0,1,2].filter(i=>i!==bi); let W=null;
+  const bi=cols.indexOf('B'), F=cols.map(at=>foeOf(at)||boss), sb=[0,1,2].filter(i=>i!==bi); let W=null,attacks=3,faints=0;
   for(const o of [[sb[0],sb[1],bi],[sb[1],sb[0],bi]]){
     const fh=F.map(f=>f===boss?modeHp(boss)*(safe?KO_SAFE:1)/boss.hp:1), mh=sel.map(r=>r?1:0), A=[], ko=[0,0,0]; let kt=0;
     for(let t=0;t<3&&!kt;t++){ const x=o[t], f=F[x], r=sel[x];
@@ -10334,8 +10336,9 @@ function hsLocalSim(sel,cols,foeOf,boss,safe=true,scoreFirst=false){
     const k=scoreFirst
       ? [+!kt,-ko.filter(v=>v===3).length,...hs,kt?0:fh[bi],-kt]
       : [+!kt,kt?0:fh[bi],-kt,-ko.filter(v=>v===3).length,...hs];
+    attacks=Math.min(attacks,A.length);faints=Math.max(faints,sel.filter((r,i)=>r&&mh[i]<=0).length);
     if(!W||hsCompare(k,W)>0) W=k; }
-  return W; }
+  W.attacks=attacks;W.faints=faints;return W; }
 
 function hsRender(){
   const local=mode==='지역';
